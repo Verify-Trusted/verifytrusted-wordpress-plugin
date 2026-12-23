@@ -1,0 +1,106 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "verifytrusted/source-totals",
+	"title": "Review Totals",
+	"category": "widgets",
+	"icon": "chart-bar",
+	"description": "Show how many reviews your company has on each review site.",
+	"keywords": [
+		"reviews",
+		"totals",
+		"ratings"
+	],
+	"textdomain": "verifytrusted",
+	"attributes": {
+		"company": {
+			"type": "string"
+		},
+		"columns": {
+			"type": "integer",
+			"minimum": 1,
+			"maximum": 6,
+			"default": 3
+		},
+		"columns_tablet": {
+			"type": "integer",
+			"minimum": 1,
+			"maximum": 4,
+			"default": 2
+		},
+		"columns_mobile": {
+			"type": "integer",
+			"minimum": 1,
+			"maximum": 2,
+			"default": 1
+		},
+		"show_links": {
+			"type": "boolean",
+			"default": true
+		},
+		"star_color": {
+			"type": "string"
+		},
+		"recommended_color": {
+			"type": "string"
+		},
+		"logo_size": {
+			"type": "integer",
+			"minimum": 16,
+			"maximum": 160
+		},
+		"card_background": {
+			"type": "string"
+		},
+		"card_border_color": {
+			"type": "string"
+		},
+		"card_border_width": {
+			"type": "integer",
+			"minimum": 0,
+			"maximum": 20
+		},
+		"card_radius": {
+			"type": "integer",
+			"minimum": 0,
+			"maximum": 100
+		},
+		"card_shadow": {
+			"type": "boolean",
+			"default": false
+		},
+		"card_padding": {
+			"type": "integer",
+			"minimum": 0,
+			"maximum": 100
+		},
+		"gap": {
+			"type": "integer",
+			"minimum": 0,
+			"maximum": 100
+		}
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [
+			"wide",
+			"full"
+		],
+		"color": {
+			"text": true,
+			"background": true,
+			"link": false
+		},
+		"spacing": {
+			"margin": true,
+			"padding": true
+		},
+		"typography": {
+			"fontSize": true,
+			"lineHeight": true
+		}
+	},
+	"editorScript": "verifytrusted-blocks",
+	"style": "verifytrusted"
+}

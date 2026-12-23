@@ -161,17 +161,25 @@ class Company_Store {
 	}
 
 	/**
-	 * Refresh every company now, ignoring waits. Those there's no time for are left to WP-Cron.
+	 * Refresh every company now, ignoring waits. Those there's no time for are refreshed when next shown.
 	 *
 	 * @since 2.0.0
 	 * @return int How many companies still have an older copy.
 	 */
 	public function refresh_all(): int {
 		$late_count = 0;
+		$started_at = microtime( true );
 
 		Plugin::instance()->get_api_client()->clear_waits();
 
 		foreach ( $this->get_all() as $record ) {
+			if ( microtime( true ) - $started_at > TIME_LIMIT_BACKGROUND ) {
+				$record['refresh_after'] = 0;
+				$this->save( $record );
+				++$late_count;
+				continue;
+			}
+
 			$this->refresh( $record['domain'], FETCH_EDITOR );
 
 			if ( '' !== $this->load( $record['domain'] )['last_error'] ) {

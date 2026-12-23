@@ -313,6 +313,88 @@ class Settings {
 	}
 
 	/**
+	 * Fetch every company again, then return to the settings page.
+	 *
+	 * @since 2.0.0
+	 */
+	public function refresh_all(): void {
+		if ( ! current_user_can( SETTINGS_CAPABILITY ) ) {
+			wp_die( esc_html__( 'You are not allowed to do this.', 'verifytrusted' ), '', array( 'response' => 403 ) );
+		}
+
+		check_admin_referer( ACTION_REFRESH_ALL );
+
+		$late_count = Plugin::instance()->get_company_store()->refresh_all();
+
+		wp_safe_redirect( add_query_arg( QUERY_REFRESHED, 0 === $late_count ? REFRESHED_ALL : REFRESHED_NOT_ALL, $this->get_page_url() ) );
+		exit;
+	}
+
+	/**
+	 * Get what the settings page says about each stored company.
+	 *
+	 * @since 2.0.0
+	 * @return array<int,array{domain: string, name: string, node: string, updated: string, problem: string}>
+	 */
+	private function get_company_rows(): array {
+		$node_list = Plugin::instance()->get_node_list();
+		$rows      = array();
+
+		foreach ( Plugin::instance()->get_company_store()->get_all() as $record ) {
+			if ( COMPANY_STATUS_MISSING === $record['status'] ) {
+				$problem = __( 'VerifyTrusted has no company at this address', 'verifytrusted' );
+			} elseif ( '' !== $record['last_error'] ) {
+				$problem = $record['last_error'];
+			} else {
+				$problem = implode( ', ', array_unique( array_filter( array_column( $record['parts'], 'error' ) ) ) );
+			}
+
+			$rows[] = array(
+				'domain'  => $record['domain'],
+				'name'    => $record['company']['name'] ?? '',
+				'node'    => $node_list->get_node( $record['node'] )['name'] ?? '',
+				'updated' => $record['refreshed_at'] > 0
+					/* translators: %s is a length of time, such as "2 hours" */
+					? sprintf( __( '%s ago', 'verifytrusted' ), human_time_diff( $record['refreshed_at'] ) )
+					: '',
+				'problem' => $problem,
+			);
+		}
+
+		return $rows;
+	}
+
+	/**
+	 * Get the host names that have failed several times in a row.
+	 *
+	 * @since 2.0.0
+	 * @return string[]
+	 */
+	private function get_failing_hosts(): array {
+		$hosts = array();
+
+		foreach ( Plugin::instance()->get_api_client()->get_failing_nodes() as $node_slug ) {
+			$node = Plugin::instance()->get_node_list()->get_node( $node_slug );
+
+			if ( ! is_null( $node ) ) {
+				$hosts[] = (string) wp_parse_url( $node['api_url'], PHP_URL_HOST );
+			}
+		}
+
+		return $hosts;
+	}
+
+	/**
+	 * Check whether the site seems to keep copies of whole pages.
+	 *
+	 * @since 2.0.0
+	 * @return bool
+	 */
+	private function has_page_cache(): bool {
+		return ( defined( 'WP_CACHE' ) && WP_CACHE ) || file_exists( WP_CONTENT_DIR . '/advanced-cache.php' ) || defined( 'LSCWP_V' );
+	}
+
+	/**
 	 * Get the settings page's URL.
 	 *
 	 * @since 2.0.0
@@ -404,6 +486,12 @@ class Settings {
 
 		$cache_hours              = $this->get_int( OPTION_CACHE_HOURS );
 		$delete_data_on_uninstall = $this->get_bool( OPTION_DELETE_DATA_ON_UNINSTALL );
+		$site_company             = Plugin::instance()->get_company_store()->get_site_company();
+		$companies                = $this->get_company_rows();
+		$failing_hosts            = $this->get_failing_hosts();
+		$has_page_cache           = $this->has_page_cache();
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Only picks which message to show.
+		$refresh_result = sanitize_key( $_GET[ QUERY_REFRESHED ] ?? '' );
 
 		require VTRUST_PATH . 'views/settings-page.php';
 	}

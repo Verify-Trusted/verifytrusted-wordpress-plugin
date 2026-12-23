@@ -1,0 +1,190 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "verifytrusted/reviews",
+	"title": "Review Cards",
+	"category": "widgets",
+	"icon": "star-filled",
+	"description": "Show your company's VerifyTrusted reviews.",
+	"keywords": [
+		"reviews",
+		"testimonials",
+		"ratings"
+	],
+	"textdomain": "verifytrusted",
+	"attributes": {
+		"company": {
+			"type": "string"
+		},
+		"layout": {
+			"type": "string",
+			"enum": [
+				"carousel",
+				"grid",
+				"list"
+			],
+			"default": "carousel"
+		},
+		"count": {
+			"type": "integer",
+			"minimum": 1,
+			"maximum": 20
+		},
+		"sort": {
+			"type": "string",
+			"enum": [
+				"relevant",
+				"newest",
+				"highest",
+				"lowest"
+			]
+		},
+		"sources": {
+			"type": "array",
+			"items": {
+				"type": "string"
+			},
+			"default": []
+		},
+		"columns": {
+			"type": "integer",
+			"minimum": 1,
+			"maximum": 6,
+			"default": 3
+		},
+		"columns_tablet": {
+			"type": "integer",
+			"minimum": 1,
+			"maximum": 4,
+			"default": 2
+		},
+		"columns_mobile": {
+			"type": "integer",
+			"minimum": 1,
+			"maximum": 2,
+			"default": 1
+		},
+		"show_summary": {
+			"type": "boolean",
+			"default": true
+		},
+		"link_summary": {
+			"type": "boolean",
+			"default": false
+		},
+		"show_avatar": {
+			"type": "boolean",
+			"default": true
+		},
+		"show_photos": {
+			"type": "boolean",
+			"default": true
+		},
+		"show_date": {
+			"type": "boolean",
+			"default": true
+		},
+		"show_source": {
+			"type": "boolean",
+			"default": true
+		},
+		"text_lines": {
+			"type": "integer",
+			"minimum": 0,
+			"maximum": 30,
+			"default": 5
+		},
+		"star_color": {
+			"type": "string"
+		},
+		"recommended_color": {
+			"type": "string"
+		},
+		"not_recommended_color": {
+			"type": "string"
+		},
+		"avatar_size": {
+			"type": "integer",
+			"minimum": 16,
+			"maximum": 160
+		},
+		"avatar_shape": {
+			"type": "string",
+			"enum": [
+				"circle",
+				"rounded",
+				"square"
+			],
+			"default": "circle"
+		},
+		"name_size": {
+			"type": "integer",
+			"minimum": 8,
+			"maximum": 60
+		},
+		"date_size": {
+			"type": "integer",
+			"minimum": 8,
+			"maximum": 60
+		},
+		"text_size": {
+			"type": "integer",
+			"minimum": 8,
+			"maximum": 60
+		},
+		"card_background": {
+			"type": "string"
+		},
+		"card_border_color": {
+			"type": "string"
+		},
+		"card_border_width": {
+			"type": "integer",
+			"minimum": 0,
+			"maximum": 20
+		},
+		"card_radius": {
+			"type": "integer",
+			"minimum": 0,
+			"maximum": 100
+		},
+		"card_shadow": {
+			"type": "boolean",
+			"default": false
+		},
+		"card_padding": {
+			"type": "integer",
+			"minimum": 0,
+			"maximum": 100
+		},
+		"gap": {
+			"type": "integer",
+			"minimum": 0,
+			"maximum": 100
+		}
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [
+			"wide",
+			"full"
+		],
+		"color": {
+			"text": true,
+			"background": true,
+			"link": false
+		},
+		"spacing": {
+			"margin": true,
+			"padding": true
+		},
+		"typography": {
+			"fontSize": true,
+			"lineHeight": true
+		}
+	},
+	"editorScript": "verifytrusted-blocks",
+	"style": "verifytrusted",
+	"viewScript": "verifytrusted-view"
+}

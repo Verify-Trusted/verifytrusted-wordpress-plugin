@@ -1,0 +1,39 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "verifytrusted/trust-seal",
+	"title": "Trust Seal",
+	"category": "widgets",
+	"icon": "awards",
+	"description": "Show your company's VerifyTrusted trust seal.",
+	"keywords": [
+		"badge",
+		"rating",
+		"trust"
+	],
+	"textdomain": "verifytrusted",
+	"attributes": {
+		"company": {
+			"type": "string"
+		},
+		"width": {
+			"type": "integer",
+			"minimum": 60,
+			"maximum": 800
+		}
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [
+			"left",
+			"center",
+			"right"
+		],
+		"spacing": {
+			"margin": true
+		}
+	},
+	"editorScript": "verifytrusted-blocks",
+	"style": "verifytrusted"
+}

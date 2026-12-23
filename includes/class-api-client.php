@@ -115,6 +115,16 @@ class Api_Client {
 	}
 
 	/**
+	 * Get the nodes that have failed several times in a row.
+	 *
+	 * @since 2.0.0
+	 * @return string[] Node slugs.
+	 */
+	public function get_failing_nodes(): array {
+		return array_keys( array_filter( $this->get_waits(), fn( mixed $wait ): bool => (int) ( $wait['failures'] ?? 0 ) >= NODE_FAILURES_TO_REPORT ) );
+	}
+
+	/**
 	 * Forget every wait, so that the next request goes ahead.
 	 *
 	 * @since 2.0.0

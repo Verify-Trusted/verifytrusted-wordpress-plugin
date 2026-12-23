@@ -82,6 +82,46 @@ class Plugin {
 	private ?Company_Store $company_store = null;
 
 	/**
+	 * The blocks and their shortcodes; created on first use.
+	 *
+	 * @since 2.0.0
+	 * @var ?Blocks
+	 */
+	private ?Blocks $blocks = null;
+
+	/**
+	 * Markup shared by the blocks; created on first use.
+	 *
+	 * @since 2.0.0
+	 * @var ?Markup
+	 */
+	private ?Markup $markup = null;
+
+	/**
+	 * Review cards; created on first use.
+	 *
+	 * @since 2.0.0
+	 * @var ?Review_Cards
+	 */
+	private ?Review_Cards $review_cards = null;
+
+	/**
+	 * Review totals; created on first use.
+	 *
+	 * @since 2.0.0
+	 * @var ?Source_Totals
+	 */
+	private ?Source_Totals $source_totals = null;
+
+	/**
+	 * The trust seal; created on first use.
+	 *
+	 * @since 2.0.0
+	 * @var ?Trust_Seal
+	 */
+	private ?Trust_Seal $trust_seal = null;
+
+	/**
 	 * Get the single instance.
 	 *
 	 * @since 2.0.0
@@ -194,6 +234,76 @@ class Plugin {
 	}
 
 	/**
+	 * Get the Blocks instance.
+	 *
+	 * @since 2.0.0
+	 * @return Blocks
+	 */
+	public function get_blocks(): Blocks {
+		if ( is_null( $this->blocks ) ) {
+			$this->blocks = new Blocks();
+		}
+
+		return $this->blocks;
+	}
+
+	/**
+	 * Get the Markup instance.
+	 *
+	 * @since 2.0.0
+	 * @return Markup
+	 */
+	public function get_markup(): Markup {
+		if ( is_null( $this->markup ) ) {
+			$this->markup = new Markup();
+		}
+
+		return $this->markup;
+	}
+
+	/**
+	 * Get the Review_Cards instance.
+	 *
+	 * @since 2.0.0
+	 * @return Review_Cards
+	 */
+	public function get_review_cards(): Review_Cards {
+		if ( is_null( $this->review_cards ) ) {
+			$this->review_cards = new Review_Cards();
+		}
+
+		return $this->review_cards;
+	}
+
+	/**
+	 * Get the Source_Totals instance.
+	 *
+	 * @since 2.0.0
+	 * @return Source_Totals
+	 */
+	public function get_source_totals(): Source_Totals {
+		if ( is_null( $this->source_totals ) ) {
+			$this->source_totals = new Source_Totals();
+		}
+
+		return $this->source_totals;
+	}
+
+	/**
+	 * Get the Trust_Seal instance.
+	 *
+	 * @since 2.0.0
+	 * @return Trust_Seal
+	 */
+	public function get_trust_seal(): Trust_Seal {
+		if ( is_null( $this->trust_seal ) ) {
+			$this->trust_seal = new Trust_Seal();
+		}
+
+		return $this->trust_seal;
+	}
+
+	/**
 	 * Attach every hook.
 	 *
 	 * @since 2.0.0
@@ -210,6 +320,8 @@ class Plugin {
 		add_action( 'admin_init', array( $settings, 'register_settings' ) );
 		add_filter( 'plugin_action_links_' . VTRUST_BASENAME, array( $settings, 'add_settings_action_link' ) );
 
+		add_action( 'admin_post_' . ACTION_REFRESH_ALL, array( $settings, 'refresh_all' ) );
+
 		// Stored companies: refreshes and daily upkeep.
 		add_action( EVENT_REFRESH_COMPANY, array( $this->get_company_store(), 'refresh' ), 10, 1 );
 		add_action( EVENT_DAILY, array( $this->get_company_store(), 'run_daily' ) );
@@ -219,6 +331,12 @@ class Plugin {
 		// Front end.
 		add_action( 'init', array( $this, 'load_textdomain' ) );
 		add_action( 'init', array( $this->get_loader_shortcode(), 'register' ) );
+		add_action( 'init', array( $this->get_blocks(), 'register' ) );
+		add_action( 'wp_enqueue_scripts', array( $this->get_blocks(), 'enqueue_early_style' ) );
+
+		// Block editor.
+		add_action( 'enqueue_block_editor_assets', array( $this->get_blocks(), 'add_editor_data' ) );
+		add_action( 'rest_api_init', array( $this->get_blocks(), 'register_rest_route' ) );
 	}
 
 	/**

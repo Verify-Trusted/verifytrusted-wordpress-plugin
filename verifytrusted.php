@@ -3,7 +3,7 @@
  * Plugin Name:       Verify Trusted Reviews
  * Plugin URI:        https://www.verifytrusted.com/
  * Description:       Display aggregated reviews from Verify Trusted on your site.
- * Version:           1.5.0
+ * Version: 1.5.1
  * Requires at least: 6.9
  * Requires PHP:      8.2
  * Author:            Verify Trusted
@@ -18,7 +18,7 @@
 // Exit if accessed directly.
 defined( 'ABSPATH' ) || die();
 
-define( 'VTRUST_VERSION', '1.5.0' );
+define( 'VTRUST_VERSION', '1.5.1' );
 define( 'VTRUST_FILE', __FILE__ );
 define( 'VTRUST_PATH', plugin_dir_path( __FILE__ ) );
 define( 'VTRUST_URL', plugin_dir_url( __FILE__ ) );
@@ -29,12 +29,17 @@ require_once VTRUST_PATH . 'functions-private.php';
 
 require_once VTRUST_PATH . 'includes/class-api-answer.php';
 require_once VTRUST_PATH . 'includes/class-api-client.php';
+require_once VTRUST_PATH . 'includes/class-blocks.php';
 require_once VTRUST_PATH . 'includes/class-company-reader.php';
 require_once VTRUST_PATH . 'includes/class-company-store.php';
 require_once VTRUST_PATH . 'includes/class-hosts.php';
 require_once VTRUST_PATH . 'includes/class-loader-shortcode.php';
+require_once VTRUST_PATH . 'includes/class-markup.php';
 require_once VTRUST_PATH . 'includes/class-node-list.php';
+require_once VTRUST_PATH . 'includes/class-review-cards.php';
 require_once VTRUST_PATH . 'includes/class-settings.php';
+require_once VTRUST_PATH . 'includes/class-source-totals.php';
+require_once VTRUST_PATH . 'includes/class-trust-seal.php';
 require_once VTRUST_PATH . 'includes/class-plugin.php';
 
 /**

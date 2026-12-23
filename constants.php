@@ -103,6 +103,8 @@ const TIME_LIMIT_BACKGROUND = 20;
  */
 const NODE_WAITS = array( MINUTE_IN_SECONDS, 5 * MINUTE_IN_SECONDS, 15 * MINUTE_IN_SECONDS, HOUR_IN_SECONDS );
 
+const NODE_FAILURES_TO_REPORT = 3;
+
 /**
  * Company records: lifetimes, and how soon an editor can repeat a failed search.
  */
@@ -161,3 +163,33 @@ const SETTINGS_CAPABILITY = 'manage_options';
 const SHORTCODE_LOADER       = 'verify_trusted_reviews';
 const LOADER_SCRIPT_PATH     = '/loader.js';
 const LOADER_CONTAINER_CLASS = 'verify-trusted-widget';
+
+/**
+ * Blocks, their shortcodes, and the assets they share.
+ */
+const BLOCK_REVIEWS       = 'verifytrusted/reviews';
+const BLOCK_SOURCE_TOTALS = 'verifytrusted/source-totals';
+const BLOCK_TRUST_SEAL    = 'verifytrusted/trust-seal';
+
+const SHORTCODE_CARDS  = 'verify_trusted_cards';
+const SHORTCODE_TOTALS = 'verify_trusted_totals';
+const SHORTCODE_SEAL   = 'verify_trusted_seal';
+
+const HANDLE_PUBLIC = 'verifytrusted';
+const HANDLE_VIEW   = 'verifytrusted-view';
+const HANDLE_BLOCKS = 'verifytrusted-blocks';
+
+const REST_NAMESPACE     = 'verifytrusted/v1';
+const REST_ROUTE_COMPANY = '/company';
+const EDITOR_CAPABILITY  = 'edit_posts';
+
+const RATING_MAX         = 5;
+const SEAL_WIDTH_DEFAULT = 200;
+
+/**
+ * The settings page's button that fetches every company again.
+ */
+const ACTION_REFRESH_ALL = 'verifytrusted_refresh_all';
+const QUERY_REFRESHED    = 'verifytrusted_refreshed';
+const REFRESHED_ALL      = 'all';
+const REFRESHED_NOT_ALL  = 'some';
