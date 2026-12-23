@@ -12,8 +12,8 @@ in files.
 
 ## Project Overview
 
-Shows a company's VerifyTrusted reviews on a WordPress site. **Being rebuilt from scratch**: until the
-new skeleton lands, this repo holds only release tooling and documentation.
+Shows a company's VerifyTrusted reviews on a WordPress site. **Being rebuilt from scratch**: so
+far it has the settings page and the existing shortcode.
 
 - **Namespace:** `Verify_Trusted` · **Text domain and slug:** `verifytrusted` · **Prefixes:**
   `verifytrusted_` (hooks and options), `VTRUST_` (constants)
@@ -25,6 +25,8 @@ new skeleton lands, this repo holds only release tooling and documentation.
 
 - **Published on WordPress.org.** No GitHub updater, and `readme.txt` stays: it is the plugin's listing
 - **Author and plugin URIs** are VerifyTrusted's
+- **No defaults are written on activation.** A missing option means its default, so a 1.4.0 site's data is
+  left as it is
 - **Released with** `bin/build.sh` and `bin/deploy-wporg.sh`, not a GitHub workflow
 
 ## The old plugin

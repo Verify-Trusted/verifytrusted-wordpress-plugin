@@ -8,9 +8,16 @@ All notable changes to the Verify Trusted Reviews plugin are documented here.
 
 The plugin is being rebuilt, for release as 2.0.0. Versions 1.5.x are development versions and aren't published on WordPress.org.
 
+### Added
+
+- A setting for how often reviews are refreshed.
+- A Settings link on the Plugins screen.
+
 ### Changed
 
 - **Requires WordPress 6.9 and PHP 8.2.** Version 1.4.0 required WordPress 6.0 and PHP 8.1.
+- The settings page is now under Settings > VerifyTrusted. The old address redirects to it.
+- Deleting the plugin keeps its data, unless the new setting to delete it is ticked. Version 1.4.0 always deleted it.
 
 ### Removed
 
