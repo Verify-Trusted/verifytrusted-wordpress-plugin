@@ -48,6 +48,8 @@
 			button.textContent = isOpen ? button.dataset.less : moreLabel;
 		} );
 		new ResizeObserver( update ).observe( reviewText );
+		// A late web font can lengthen the text without resizing its shortened box.
+		document.fonts.addEventListener( 'loadingdone', update );
 	}
 
 	document.querySelectorAll( '.verifytrusted-cards--carousel' ).forEach( setUpCarousel );

@@ -71,7 +71,8 @@
 				setAttributes( { company: newCompany, ...( attributes.sources ? { sources: [] } : {} ) } );
 			}
 		};
-		const help = company?.name ? text.companyFound.replace( '{name}', () => company.name ) : text.companyHelp.replace( '{company}', () => siteCompany );
+		const emptyHelp = siteCompany ? text.companyHelp.replace( '{company}', () => siteCompany ) : text.companyHelpNoDefault;
+		const help = company?.name ? text.companyFound.replace( '{name}', () => company.name ) : emptyHelp;
 
 		return panel(
 			text.companyPanel,

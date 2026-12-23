@@ -12,8 +12,8 @@ in files.
 
 ## Project Overview
 
-Shows a company's VerifyTrusted reviews on a WordPress site. **Being rebuilt from scratch**: so
-far it has the settings page and the existing shortcode.
+Shows a company's VerifyTrusted reviews on a WordPress site. **Being rebuilt from scratch**: the
+blocks, shortcodes and settings page work, and it is not released yet. `docs/developers/how-it-works.md` has the design.
 
 - **Namespace:** `Verify_Trusted` · **Text domain and slug:** `verifytrusted` · **Prefixes:**
   `verifytrusted_` (hooks and options), `VTRUST_` (constants)

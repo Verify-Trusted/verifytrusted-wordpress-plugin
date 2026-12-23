@@ -490,8 +490,9 @@ class Settings {
 		$companies                = $this->get_company_rows();
 		$failing_hosts            = $this->get_failing_hosts();
 		$has_page_cache           = $this->has_page_cache();
+		// Saving the settings returns to the same address, so the refresh message would show again.
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Only picks which message to show.
-		$refresh_result = sanitize_key( $_GET[ QUERY_REFRESHED ] ?? '' );
+		$refresh_result = isset( $_GET['settings-updated'] ) ? '' : sanitize_key( $_GET[ QUERY_REFRESHED ] ?? '' );
 
 		require VTRUST_PATH . 'views/settings-page.php';
 	}

@@ -10,6 +10,11 @@ The plugin is being rebuilt, for release as 2.0.0. Versions 1.5.x are developmen
 
 ### Added
 
+- **Review Cards, Review Totals and Trust Seal blocks.** They use your site's address to find your company, or you can type another one.
+- Shortcodes for the same three: `[verify_trusted_cards]`, `[verify_trusted_totals]` and `[verify_trusted_seal]`.
+- `[verify_trusted_reviews]` takes an optional `company`.
+- Support for companies held on more than one VerifyTrusted server.
+- The settings page lists the companies your site has stored, with a button to refresh them, and says when VerifyTrusted can't be reached.
 - A setting for how often reviews are refreshed.
 - A Settings link on the Plugins screen.
 

@@ -1,67 +1,81 @@
 === Verify Trusted Reviews ===
 Contributors: verifytrusted
 Tags: reviews, testimonials, google reviews, ratings, trust
-Requires at least: 6.4
-Tested up to: 7.1
-Requires PHP: 8.1
+Requires at least: 6.9
+Tested up to: 7.2
+Requires PHP: 8.2
 Stable tag: 1.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Display your aggregated Verify Trusted reviews on your WordPress site with a single shortcode.
+Show your VerifyTrusted reviews from Google, Facebook, Trustpilot and more, as blocks or shortcodes.
 
 == Description ==
 
-[Verify Trusted](https://www.verifytrusted.com/) aggregates reviews from multiple platforms — Google, Facebook, Trustpilot and more — into a single feed. This plugin connects your WordPress site to your Verify Trusted account and embeds your reviews widget with one shortcode.
+[VerifyTrusted](https://www.verifytrusted.com/) collects your company's reviews from Google, Facebook, Trustpilot and other sites in one place. This plugin puts them on your WordPress site.
 
-= Features =
+You need a VerifyTrusted account.
 
-* Connect your account by entering your company domain — your widget is discovered automatically.
-* Embed reviews anywhere with the `[verify_trusted_reviews]` shortcode.
-* Support for branch / per-location accounts (domain + path, e.g. `example.com/branches/london`).
-* Admin preview of your widget and trust seal, plus a diagnostics panel.
-* Developer filters for environment switching, container classes, and the loader URL.
-* No cookies and no tracking added by the plugin.
+= Blocks =
 
-= Who it's for =
+* **Review Cards:** your reviews, as a carousel, grid or list.
+* **Review Totals:** how many reviews you have on each review site.
+* **Trust Seal:** your VerifyTrusted badge.
 
-* **Site owners and Verify Trusted clients** who want their reviews on their site quickly.
-* **Developers** who want hooks and direct access to the underlying review data.
+Add a block and it finds your company from your site's address. If VerifyTrusted knows you by another address, type it in the block's settings. Each block has a shortcode too.
+
+= Made to fit your site =
+
+* Cards use your theme's font and colours. You can change colours, sizes, borders and spacing for each block.
+* Choose how many reviews to show, their order, and which review sites they come from.
+* Your site keeps its own copy of your reviews, so visitors don't wait for them. If VerifyTrusted can't be reached, the last copy stays on your pages.
+* The plugin sets no cookies.
+
+= Updating from version 1 =
+
+The `[verify_trusted_reviews]` shortcode still works, and there is nothing to set up again.
 
 == Installation ==
 
-1. In the WordPress admin, go to **Plugins → Add New**, search for **Verify Trusted Reviews**, and install it. (Or upload `verifytrusted.zip` via **Plugins → Add New → Upload Plugin**.)
-2. Activate the plugin.
-3. Open the **Verify Trusted** menu item in the admin sidebar.
-4. Enter your company domain and click **Save Settings**.
-5. Add `[verify_trusted_reviews]` to any page or post.
+1. Go to **Plugins > Add New**, search for **Verify Trusted Reviews**, then install and activate it.
+2. Edit a page and add the **Review Cards** block.
+3. If your reviews don't appear, type your company's website in the block's settings.
 
 == Frequently Asked Questions ==
 
-= Do I need a Verify Trusted account? =
+= Do I need a VerifyTrusted account? =
 
-Yes. Create one at https://www.verifytrusted.com/. The plugin displays reviews collated by Verify Trusted; it does not collect reviews itself.
+Yes. Create one at [verifytrusted.com](https://www.verifytrusted.com/). The plugin shows the reviews VerifyTrusted has collected for you. It doesn't collect reviews itself.
 
-= It says "No company found for domain" =
+= Why does it say VerifyTrusted has no company at my address? =
 
-Enter the exact domain registered with your review sources. Try with and without `www.`, and if your account is split by branch, include the branch path (e.g. `example.com/branches/london`).
+Your company may be under another address. Check it in your VerifyTrusted account, and type it in the block's settings. If a branch has its own reviews, include its path, such as `example.com/branches/london`.
 
-= My reviews look out of date =
+= My reviews are out of date =
 
-The company profile is cached for four hours. Use **Reset Company Data** on the settings page and re-save to refresh immediately.
+Your site refreshes its copy every four hours. You can change that, or refresh straight away, at **Settings > VerifyTrusted**. If your site has a page cache, clear that too.
 
-= Can I style the widget or render reviews myself? =
+= Why are there no stars for Trustpilot or Facebook? =
 
-Widget styling is configured in your Verify Trusted dashboard. On your site you can style the `.verify-trusted-widget` container, and developers can fetch the raw review data to build custom markup. See the plugin documentation for details.
+Trustpilot doesn't allow its score or stars to be shown elsewhere, so only the number of reviews appears. Facebook reviews recommend a company or don't, so they show a thumb instead of stars.
+
+= Can I use the blocks without the block editor? =
+
+Yes, with shortcodes: `[verify_trusted_cards]`, `[verify_trusted_totals]` and `[verify_trusted_seal]`. Add a company like this: `[verify_trusted_cards company="example.com"]`.
 
 == External services ==
 
-This plugin connects to the Verify Trusted API to look up your company profile and to load your reviews widget.
+This plugin gets your reviews from VerifyTrusted, the service that collects them. It uses these servers:
 
-* **What it is / what it's for:** Verify Trusted is the review aggregation service that stores and serves your reviews. The plugin sends your configured company domain to the API to discover your widget, and loads a widget script (`loader.js`) from the Verify Trusted admin host to render reviews on your site.
-* **Data sent, and when:** your company domain is sent when you save the settings and when the cached profile is refreshed. The widget script is requested from the Verify Trusted admin host each time a page containing the widget is viewed.
-* **Service hosts:** `https://api.verifytrusted.com` (data) and `https://admin.verifytrusted.com` (widget loader).
-* **Terms & privacy:** [Terms of Service](https://www.verifytrusted.com/terms-and-conditions) · [Privacy Policy](https://www.verifytrusted.com/privacy)
+* **www.verifytrusted.com:** your site fetches a list of VerifyTrusted's servers about once a week. No information about you or your visitors is sent.
+* **api.verifytrusted.com, and any other server on that list:** your site sends your company's website address to find your company, then fetches your reviews, totals and trust seal. This happens when you add a block, and each time your site refreshes its copy. Visitors' browsers load review site logos and your trust seal from here.
+* **admin.verifytrusted.com:** only on pages that use the `[verify_trusted_reviews]` shortcode. Visitors' browsers load VerifyTrusted's script from here, and the script fetches your reviews from VerifyTrusted.
+
+As with any request, the server receives the IP address of whoever makes it: your site, or your visitor's browser.
+
+VerifyTrusted's [terms of service](https://www.verifytrusted.com/terms-and-conditions) and [privacy policy](https://www.verifytrusted.com/privacy).
+
+**Reviewers' photos** load in your visitors' browsers from the site the review came from. For Google reviews that is googleusercontent.com, run by Google ([terms](https://policies.google.com/terms), [privacy policy](https://policies.google.com/privacy)). To avoid this, turn off **Use photos** in the block's settings, and initials are shown instead.
 
 == Changelog ==
 
