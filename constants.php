@@ -47,6 +47,100 @@ const OPTION_V1_COMPANY_DOMAIN = 'vt_profile_domain';
 const OPTION_V1_HAS_PATH       = 'vt_profioe_has_path';
 
 /**
+ * Internal state: the node list, waits after failed requests, and one record for each company.
+ */
+const OPTION_NODES          = 'verifytrusted_nodes';
+const OPTION_NODE_WAITS     = 'verifytrusted_node_waits';
+const OPTION_COMPANY_PREFIX = 'verifytrusted_company_record_';
+
+/**
+ * The node list: where it's published, the copy shipped with the plugin, and how old it may get.
+ */
+const NODE_LIST_URL        = 'https://www.verifytrusted.com/.well-known/verifytrusted-nodes.json';
+const NODE_LIST_BUNDLED    = 'data/verifytrusted-nodes.json';
+const NODE_LIST_VERSION    = 1;
+const NODE_LIST_MAX_NODES  = 100;
+const NODE_LIST_LIFETIME   = WEEK_IN_SECONDS;
+const NODE_LIST_SEARCH_AGE = DAY_IN_SECONDS;
+const NODE_HOST_SUFFIX     = '.verifytrusted.com';
+const NODE_SLUG_LONDON     = 'lon1';
+const NODE_SLUG_OVERRIDE   = 'override';
+
+/**
+ * API paths. Each %s is a company's domain and path, or a widget or seal id.
+ */
+const API_PATH_COMPANY = '/api/public/company/%s';
+const API_PATH_REVIEWS = '/api/widgets/%s/';
+const API_PATH_SOURCES = '/api/company/review-source?url=%s&is_company_profile=true';
+const API_PATH_SEAL    = '/api/seal/%s';
+
+/**
+ * What an API answer means.
+ */
+const ANSWER_FOUND    = 'found';
+const ANSWER_MISSING  = 'missing';
+const ANSWER_REJECTED = 'rejected';
+const ANSWER_UNKNOWN  = 'unknown';
+
+/**
+ * Who is waiting for a request, which decides whether and for how long one may run.
+ */
+const FETCH_NEVER      = 'never';
+const FETCH_VISITOR    = 'visitor';
+const FETCH_EDITOR     = 'editor';
+const FETCH_BACKGROUND = 'background';
+
+/**
+ * Time limits in seconds: one request, then all of a page's or a task's requests together.
+ */
+const REQUEST_TIMEOUT       = 5;
+const REQUEST_TIMEOUT_MIN   = 1;
+const TIME_LIMIT_VISITOR    = 5;
+const TIME_LIMIT_BACKGROUND = 20;
+
+/**
+ * Waits after failures in a row to reach a node; the last one repeats.
+ */
+const NODE_WAITS = array( MINUTE_IN_SECONDS, 5 * MINUTE_IN_SECONDS, 15 * MINUTE_IN_SECONDS, HOUR_IN_SECONDS );
+
+/**
+ * Company records: lifetimes, and how soon an editor can repeat a failed search.
+ */
+const COMPANY_STATUS_FOUND    = 'found';
+const COMPANY_STATUS_MISSING  = 'missing';
+const COMPANY_STATUS_UNKNOWN  = 'unknown';
+const COMPANY_SEARCH_LIFETIME = WEEK_IN_SECONDS;
+const COMPANY_MISSING_WAIT    = HOUR_IN_SECONDS;
+const COMPANY_GONE_AFTER      = DAY_IN_SECONDS;
+const COMPANY_UNUSED_AFTER    = 30 * DAY_IN_SECONDS;
+const COMPANY_OVERDUE_AFTER   = DAY_IN_SECONDS;
+const EDITOR_RETRY_WAIT       = 10;
+const COMPANY_DOMAIN_MAX      = 200;
+
+/**
+ * The separately stored parts of a company's record.
+ */
+const PART_SOURCES = 'sources';
+const PART_SEAL    = 'seal';
+const PART_REVIEWS = 'reviews';
+
+/**
+ * Reviews: the most the API returns, and its sort orders.
+ */
+const REVIEWS_MAX  = 20;
+const REVIEW_SORTS = array( 'relevant', 'newest', 'highest', 'lowest' );
+
+const RATING_MODEL_STARS          = 'stars';
+const RATING_MODEL_RECOMMENDATION = 'recommendation';
+const RECOMMENDED_RATING_MIN      = 3;
+
+/**
+ * WP-Cron events.
+ */
+const EVENT_DAILY           = 'verifytrusted_daily';
+const EVENT_REFRESH_COMPANY = 'verifytrusted_refresh_company';
+
+/**
  * Setting defaults and bounds.
  */
 const DEFAULT_CACHE_HOURS              = 4;

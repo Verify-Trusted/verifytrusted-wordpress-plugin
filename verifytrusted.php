@@ -27,10 +27,26 @@ define( 'VTRUST_BASENAME', plugin_basename( __FILE__ ) );
 require_once VTRUST_PATH . 'constants.php';
 require_once VTRUST_PATH . 'functions-private.php';
 
+require_once VTRUST_PATH . 'includes/class-api-answer.php';
+require_once VTRUST_PATH . 'includes/class-api-client.php';
+require_once VTRUST_PATH . 'includes/class-company-reader.php';
+require_once VTRUST_PATH . 'includes/class-company-store.php';
 require_once VTRUST_PATH . 'includes/class-hosts.php';
 require_once VTRUST_PATH . 'includes/class-loader-shortcode.php';
+require_once VTRUST_PATH . 'includes/class-node-list.php';
 require_once VTRUST_PATH . 'includes/class-settings.php';
 require_once VTRUST_PATH . 'includes/class-plugin.php';
+
+/**
+ * Stop the scheduled events when the plugin is deactivated.
+ *
+ * @since 2.0.0
+ */
+function vtrust_deactivate(): void {
+	wp_unschedule_hook( Verify_Trusted\EVENT_DAILY );
+	wp_unschedule_hook( Verify_Trusted\EVENT_REFRESH_COMPANY );
+}
+register_deactivation_hook( __FILE__, 'vtrust_deactivate' );
 
 /**
  * Start the plugin.

@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "nodes": [
+    {
+      "slug": "lon1",
+      "name": "London",
+      "region": "United Kingdom",
+      "api_url": "https://api.verifytrusted.com"
+    }
+  ]
+}
