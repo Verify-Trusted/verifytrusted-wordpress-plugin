@@ -21,7 +21,10 @@ Thumbs.db
 *.swo
 
 # Local-only project material
+/archive
+/code-analysis
 /dev-notes
+/.hisp
 /docs
 
 # Dev tooling
@@ -38,6 +41,7 @@ Thumbs.db
 /package-lock.json
 
 # Repo docs (WordPress.org uses readme.txt instead)
+/AGENTS.md
 /CLAUDE.md
 /README.md
 /CHANGELOG.md

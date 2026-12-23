@@ -1,181 +1,55 @@
-# CLAUDE.md - Verify Trusted Reviews Plugin
+# CLAUDE.md
+
+Repository: public
+Follows the headwall-wp-plugin skill. Load it before working on this plugin; this file holds
+only what is specific to VerifyTrusted.
+
+## Project tracking
+
+This repo is tracked in HISP Projects, project 54. Use the `hisp-projects` skill: read the bundle at
+the start of a session, keep items ticked as work lands, and edit planning pages in HISP rather than
+in files.
 
 ## Project Overview
 
-WordPress plugin that connects to the verifytrusted.com SaaS to display aggregated reviews. A v2 refactor is in progress (native review rendering, style overrides, a reviews custom post type, and a Gutenberg block are planned).
+Shows a company's VerifyTrusted reviews on a WordPress site. **Being rebuilt from scratch**: until the
+new skeleton lands, this repo holds only release tooling and documentation.
 
-- **Namespace:** `Verify_Trusted`
-- **Text Domain:** `verifytrusted`
-- **PHP:** 8.1+
-- **WordPress:** 6.4+
+- **Namespace:** `Verify_Trusted` · **Text domain and slug:** `verifytrusted` · **Prefixes:**
+  `verifytrusted_` (hooks and options), `VTRUST_` (constants)
+- **PHP / WordPress floor:** 8.2 / 6.9
+- **Versions:** development runs through 1.5.x, bumped as needed to bust asset caches. The first
+  release to WordPress.org is 2.0.0, with no breaking changes for sites on 1.4.0
 
----
+## Differences from the skill
 
-## Coding Standards
+- **Published on WordPress.org.** No GitHub updater, and `readme.txt` stays: it is the plugin's listing
+- **Author and plugin URIs** are VerifyTrusted's
+- **Released with** `bin/build.sh` and `bin/deploy-wporg.sh`, not a GitHub workflow
 
-This file is the single source of truth for coding standards on this project. Key rules:
+## The old plugin
 
-### PHP
+`archive/` is untracked and blocked from the web. `archive/plugin-1.4/` is the old source (1.4.0 plus
+unreleased work, commit `8cca3af`). Use it as a reference; never load code from it.
 
-- **WordPress Coding Standards** enforced via phpcs/phpcbf
-- **DO NOT** use `declare(strict_types=1);` - breaks WordPress/WooCommerce interop
-- **Modern PHP** - type hints, union types, nullable types (PHP 8.0+)
-- **Namespaces** - all classes under `Verify_Trusted` namespace
-- **SESE pattern** - single entry, single exit (one return at end of function)
-- **Constants** - all magic strings/numbers in `constants.php`, prefixed (`DEF_`, `OPT_`, etc.)
-- **Booleans** - use `filter_var($val, FILTER_VALIDATE_BOOLEAN)` for option values
-- **Dates** - store as `Y-m-d H:i:s T` format, not Unix timestamps
+## Public contracts
 
-### Security
+These work on live sites today and must keep working:
 
-- Sanitize all input (`sanitize_text_field`, `absint`, `sanitize_email`, etc.)
-- Escape all output (`esc_html`, `esc_attr`, `esc_url`)
-- Verify nonces before processing forms/AJAX
-- Check capabilities (`current_user_can()`)
-- Use `$wpdb->prepare()` for any direct database queries
+- The `[verify_trusted_reviews]` shortcode and its markup
+- Options `verifytrusted_company_domain`, `verifytrusted_widget_uuid`, `verifytrusted_company_profile`
+- Filters `verifytrusted_api_hosts`, `verifytrusted_loader_src`, `verifytrusted_widget_container_classes`
 
-### Templates
+Never put a non-production VerifyTrusted host in shipped code or docs. Use `verifytrusted_api_hosts` in
+the development site's theme.
 
-- **No inline HTML** - all templates use `printf()` / `echo`, never mix `<html>` with `<?php ?>`
-- **No inline JavaScript** - all JS in separate files loaded via `wp_enqueue_script()`
+## Translations
 
-### Class Organisation
+wp-translate scans the whole plugin directory, `archive/` and `dist/` included. Move both out of
+the plugin directory before running it. Don't translate until 2.0.0 is ready: the strings are
+still changing.
 
-1. Properties (public, protected, private)
-2. `__construct()`
-3. Methods (public, protected, private)
-
-### File Naming
-
-- Classes: `class-{name}.php` in `includes/`
-- Templates: `{name}.php` in `templates/` (code-first: `printf`/`echo`, never inline HTML)
-- Assets: `{name}.{ext}` in `assets/`
-
----
-
-## Protected Directories
-
-### `pwpl/` (if present)
-
-Power Plugins licence controller. **DO NOT** modify, refactor, or include in PHPCS checks. Treat as a sealed dependency.
-
----
-
-## Code Quality Workflow
-
-Before every commit:
-
-```bash
-phpcs              # Check for violations
-phpcbf             # Auto-fix what's possible
-phpcs              # Verify fixes
-```
-
----
-
-## Commit Messages
-
-```
-type: brief description
-
-- Detail 1
-- Detail 2
-```
-
-**Types:** `feat:` `fix:` `chore:` `refactor:` `docs:` `style:` `test:`
-
----
-
-## Architecture Notes
-
-### Current (v2)
-
-- `verifytrusted.php` - bootstrap: defines constants, requires class files, boots `Plugin`
-- `constants.php` - all constants (API hosts, option keys, shortcode tag, CSS classes)
-- `functions.php` - `get_plugin()` global accessor
-- `includes/class-plugin.php` - core hooks, host resolution, lazy service getters, company lookup
-- `includes/class-api-client.php` - HTTP client for the public company endpoint
-- `includes/class-settings.php` - Settings API registration, domain field, sanitisation
-- `includes/class-admin-hooks.php` - admin menu page, widget/trust-seal preview, diagnostics
-- `includes/class-shortcode.php` - `[verify_trusted_reviews]` shortcode (loader mode)
-- Company profile cached in `wp_options` (`OPT_COMPANY_PROFILE`) with a 4-hour TTL; widget UUID stored separately in `OPT_WIDGET_UUID`
-
-### API Hosts
-
-The plugin uses the production Verify Trusted hosts by default:
-
-| Host | URL |
-|---|---|
-| API (data) | `https://api.verifytrusted.com` |
-| Admin (widget loader) | `https://admin.verifytrusted.com` |
-
-Both are overridable via the `verifytrusted_api_hosts` filter — used during development to point at a different Verify Trusted environment. Keep such overrides **out of the plugin**; put them in the dev site's child-theme `functions.php` (or an mu-plugin):
-
-```php
-add_filter( 'verifytrusted_api_hosts', function ( array $hosts ): array {
-    return array(
-        'api'   => 'https://api.your-dev-host.example',
-        'admin' => 'https://admin.your-dev-host.example',
-    );
-} );
-```
-
-- Loader script: `{admin_host}/loader.js?{widget_uuid}`
-- WordPress.org listing: https://wordpress.org/plugins/verifytrusted/
-
----
-
-## Key Files
-
-| File | Purpose |
-|---|---|
-| `README.md` | Lean overview; links into `docs/` |
-| `docs/` | Detailed guides for site owners, VT clients, and developers |
-| `readme.txt` | WordPress.org listing (source of truth for the .org page) |
-| `CHANGELOG.md` | Release history |
-| `constants.php` | All plugin constants |
-| `bin/build.sh` | Assemble the distributable (honours `.distignore`) |
-| `bin/deploy-wporg.sh` | Push a release to the WordPress.org SVN repo |
-
-> `dev-notes/` (project tracker) is local-only and git-ignored — not part of the public repo.
-
----
-
-## Reusable Patterns
-
-- **Global instance + accessor** - the `Plugin` is stored in `$vtrust_plugin`; get it anywhere via `Verify_Trusted\get_plugin()`.
-- **Lazy service getters** - `Plugin::get_*()` instantiate on first use. Exception: `Settings` must register before `admin_init`.
-- **Fallible operations return `WP_Error`** (or `null` with a stored `last_error`) - check at the call site; surface the message, don't swallow it.
-- **Dates** - store as `Y-m-d H:i:s T` via `current_time( 'Y-m-d H:i:s T' )`, never Unix timestamps.
-- **Booleans from options** - `filter_var( $val, FILTER_VALIDATE_BOOLEAN )`.
-- **WooCommerce (if ever added)** - declare HPOS compatibility and use `WC_Order` methods, never `get_post_meta()` for order data.
-
----
-
-## Build & Release (WordPress.org)
-
-The plugin is already listed at https://wordpress.org/plugins/verifytrusted/. To ship a release:
-
-1. Bump the version in `verifytrusted.php` (header + `VTRUST_VERSION`), `readme.txt` (`Stable tag`), `README.md`, and add a `CHANGELOG.md` entry.
-2. `phpcs` clean (no errors/warnings).
-3. `bin/build.sh` - assembles a clean plugin dir + zip under `dist/`, excluding everything in `.distignore` (dev-notes, archive, docs, .github, bin, phpcs.xml, CLAUDE.md, README.md, etc.).
-4. `bin/deploy-wporg.sh <version>` - syncs the build to SVN `trunk`, copies it to `tags/<version>`, and commits (prompts for your wp.org credentials).
-
-Public source lives on GitHub; the WordPress.org zip is a lean subset produced by the build.
-
----
-
-## Translations — before you scan
-
-`wp-translate` regenerates the `.pot` by recursively scanning the plugin directory, so **remove any build output first** or it will pick up the duplicated copy under `dist/` and pollute the catalog:
-
-```bash
-rm -rf dist/         # then run wp-translate
-```
-
-Detailed conventions and tool usage follow below.
-
-<!-- wp-translate:begin v=1.1.0 hash=adbb7c91a58b0204eec450a64adaf28ed91136cc1e600b6d75c10a0276e66633 -->
+<!-- wp-translate:begin v=1.2.0 hash=cc428c1519d1027f5ca74b77fe7211824625d9eb593f2af9080e47386ed34cc2 -->
 ## Translating this plugin (wp-translate conventions)
 
 This plugin's `.po`/`.mo` files are generated from source by
@@ -215,14 +89,51 @@ printf( esc_html__( 'Welcome back, %s', 'verifytrusted' ), $name );
 Never split a sentence across multiple translation calls — word order differs
 between languages.
 
-### 3. Acronyms and technical tokens
+### 3. Use `_n()` for anything that can be counted
+
+Never build a count-dependent sentence by hand, and never settle for a single
+form that reads correctly only for one number. Languages differ in how many
+plural forms they have — English and German have two, French treats 0 as
+singular, Polish and Russian have three, Japanese has one, Arabic has six — and
+`_n()` is the only way to express that.
+
+```php
+// Wrong — "1 reviews", and untranslatable into languages with other forms
+printf( esc_html__( '%d reviews', 'verifytrusted' ), $count );
+
+// Right — wp-translate fills every form the target locale needs
+printf(
+    esc_html( _n( '%d review', '%d reviews', $count, 'verifytrusted' ) ),
+    $count
+);
+```
+
+Keep the placeholder in **both** forms, even when the singular reads fine
+without it (`'%d review'`, not `'One review'`) — some locales use the singular
+slot for other numbers too.
+
+For a short or ambiguous countable noun, use `_nx()` — the plural equivalent of
+`_x()` — so the context reaches DeepL:
+
+```php
+// "Review" alone is ambiguous: critique? opinion? inspection?
+_nx( '%d review', '%d reviews', $count, 'customer feedback on a company', 'verifytrusted' );
+```
+
+**Locales needing more than two forms will have their extra slots left empty for
+a human translator.** DeepL supplies a singular and a plural; nobody can invent
+Polish's third form from those, and wp-translate deliberately leaves it blank
+rather than filling it with a plausible guess. Expect to see empty
+`msgstr[2]` entries in `pl_PL` — that is correct behaviour, not a failure.
+
+### 4. Acronyms and technical tokens
 
 wp-translate keeps common acronyms (`TLS`, `API`, `SMTP`, `URL`, `ID`, `UTC`, …)
 verbatim automatically. If you introduce an unusual acronym or product name that
 must not be translated, keep it as its own standalone string so it is recognised,
 or ask the maintainer to add it to the tool's acronym list.
 
-### 4. Don't translate dates — let WordPress localise them
+### 5. Don't translate dates — let WordPress localise them
 
 Never add month or day-of-week names (full or abbreviated) as translatable
 strings. DeepL frequently mistranslates short forms like `Mon`, `Tue`, `Jan`,
@@ -240,7 +151,7 @@ $wp_locale->get_weekday_abbrev( $weekday_name ); // "Mon"
 For formatted dates, prefer `wp_date()` / `date_i18n()`, which localise month and
 day names automatically.
 
-### 5. English source dialect
+### 6. English source dialect
 
 Write source strings in standard English. wp-translate handles English targets
 locally (no DeepL): `en`/`en_US` use the source as-is, and `en_GB`/`en_AU`/… get
