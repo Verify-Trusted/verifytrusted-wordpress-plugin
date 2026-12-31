@@ -209,24 +209,30 @@ class Review_Cards {
 		return sprintf(
 			'<span class="verifytrusted-avatar verifytrusted-avatar--%s" aria-hidden="true">%s%s</span>',
 			esc_attr( $attributes['avatar_shape'] ),
-			esc_html( mb_strtoupper( $initials ) ),
+			esc_html( to_upper_case( $initials ) ),
 			// Google refuses some photos when it's told which page they are on.
 			'' === $safe_url ? '' : sprintf( '<img src="%s" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" />', $safe_url )
 		);
 	}
 
 	/**
-	 * Render a review's date in the site's format; '' when it has none.
+	 * Render a review's date in the site's format; '' when it has none, or it isn't a real one.
 	 *
 	 * @since 2.0.0
 	 * @param string $date Date as YYYY-MM-DD.
 	 * @return string
 	 */
 	private function render_date( string $date ): string {
-		$timezone = new \DateTimeZone( 'UTC' );
-		$day      = \DateTimeImmutable::createFromFormat( '!Y-m-d', substr( $date, 0, 10 ), $timezone );
+		$is_date = 1 === preg_match( '/^(\d{4})-(\d{2})-(\d{2})/', $date, $pieces ) && checkdate( (int) $pieces[2], (int) $pieces[3], (int) $pieces[1] );
 
-		return false === $day ? '' : sprintf(
+		if ( ! $is_date ) {
+			return '';
+		}
+
+		$timezone = new \DateTimeZone( 'UTC' );
+		$day      = new \DateTimeImmutable( $pieces[0], $timezone );
+
+		return sprintf(
 			'<time class="verifytrusted-card__date" datetime="%s">%s</time>',
 			esc_attr( $day->format( 'Y-m-d' ) ),
 			esc_html( (string) wp_date( (string) get_option( 'date_format' ), $day->getTimestamp(), $timezone ) )

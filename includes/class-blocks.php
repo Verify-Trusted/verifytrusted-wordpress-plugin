@@ -299,7 +299,7 @@ class Blocks {
 			$content_html = sprintf( '<p class="%s">%s</p>', CLASS_PROBLEM, esc_html( $this->get_problem_text( $record, $attributes, $empty_text ) ) );
 		}
 
-		return '' === $content_html ? '' : sprintf(
+		$block_html = '' === $content_html ? '' : sprintf(
 			'<div %s>%s</div>',
 			get_block_wrapper_attributes(
 				array_filter(
@@ -310,6 +310,15 @@ class Blocks {
 				)
 			),
 			$content_html
+		);
+
+		// WordPress runs shortcodes on a page after its blocks, so one in a review would run. It turns &#91; back into a bracket, but not this.
+		return strtr(
+			$block_html,
+			array(
+				'[' => '&#x5B;',
+				']' => '&#x5D;',
+			)
 		);
 	}
 

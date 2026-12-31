@@ -28,6 +28,14 @@ class Company_Store {
 	private array $records = array();
 
 	/**
+	 * Each record as this request last read or stored it, to tell its own changes from other requests'.
+	 *
+	 * @since 2.0.0
+	 * @var array<string,array<string,mixed>>
+	 */
+	private array $known_records = array();
+
+	/**
 	 * Domains to refresh once the visitor has their page, because WP-Cron hasn't.
 	 *
 	 * @since 2.0.0
@@ -73,8 +81,7 @@ class Company_Store {
 		Plugin::instance()->get_api_client()->start_task( $fetch_mode );
 
 		if ( COMPANY_STATUS_FOUND !== $record['status'] && $this->may_fetch( $record['tried_at'], $record['search_after'], $fetch_mode ) ) {
-			$record = $this->search( $this->claim_search( $record ) );
-			$this->save( $record );
+			$record = $this->save( $this->search( $this->claim_search( $record ) ) );
 		}
 
 		if ( COMPANY_STATUS_FOUND === $record['status'] ) {
@@ -83,10 +90,10 @@ class Company_Store {
 			if ( '' !== $part_key && null === $part['data'] && $this->may_fetch( $part['tried_at'], $part['retry_at'], $fetch_mode ) ) {
 				// Stored first, so that other visitors don't make the same request meanwhile.
 				$record['parts'][ $part_key ] = array_merge( $part, $this->get_attempt_times() );
-				$this->save( $record );
+				$record                       = $this->save( $record );
 
 				$record['parts'][ $part_key ] = $this->fetch_part( $record, $part_key );
-				$this->save( $record );
+				$record                       = $this->save( $record );
 			}
 
 			$record = $this->note_use( $record, $part_key );
@@ -131,24 +138,36 @@ class Company_Store {
 
 		Plugin::instance()->get_api_client()->start_task( $fetch_mode );
 
-		$record = $this->load( $domain );
-		$node   = Plugin::instance()->get_node_list()->get_node( $record['node'] );
+		$record     = $this->load( $domain );
+		$old_record = $record;
+		$lifetime   = Plugin::instance()->get_settings()->get_int( OPTION_CACHE_HOURS ) * HOUR_IN_SECONDS;
+		$node       = Plugin::instance()->get_node_list()->get_node( $record['node'] );
+		$is_retry   = FETCH_BACKGROUND === $fetch_mode && '' !== $record['last_error'];
 
 		$is_search_due = COMPANY_STATUS_FOUND !== $record['status'] || is_null( $node ) || time() - $record['searched_at'] >= COMPANY_SEARCH_LIFETIME;
 		$record        = $is_search_due ? $this->search( $record ) : $this->ask_saved_node( $record, $node );
 
 		if ( COMPANY_STATUS_FOUND === $record['status'] && '' === $record['last_error'] ) {
-			foreach ( array_keys( $record['parts'] ) as $part_key ) {
+			// Longest since asked for goes first, so a slow node reaches every part in the end.
+			$tried_times = array_map( fn( array $part ): int => $part['tried_at'], $record['parts'] );
+			asort( $tried_times );
+
+			foreach ( array_keys( $tried_times ) as $part_key ) {
+				// A retry carries on from the last attempt.
+				if ( $is_retry && $this->is_part_current( $record, $old_record, $part_key, (int) ( $lifetime / 2 ) ) ) {
+					continue;
+				}
+
 				$record['parts'][ $part_key ] = $this->fetch_part( $record, $part_key );
 
-				if ( '' !== $record['parts'][ $part_key ]['error'] ) {
+				// The first error is the cause; later ones may only say that the node is being left alone.
+				if ( '' === $record['last_error'] ) {
 					$record['last_error'] = $record['parts'][ $part_key ]['error'];
 				}
 			}
 		}
 
 		if ( '' === $record['last_error'] ) {
-			$lifetime               = Plugin::instance()->get_settings()->get_int( OPTION_CACHE_HOURS ) * HOUR_IN_SECONDS;
 			$record['refreshed_at'] = time();
 			// The offset stops sites that share a server from all asking at once.
 			$record['refresh_after'] = time() + $lifetime + wp_rand( 0, (int) ( $lifetime / 10 ) );
@@ -158,6 +177,23 @@ class Company_Store {
 		}
 
 		$this->save( $record );
+	}
+
+	/**
+	 * Check whether a retry can leave a part alone: it was fetched lately, and the company still has the same one.
+	 *
+	 * @since 2.0.0
+	 * @param array<string,mixed> $record      The record.
+	 * @param array<string,mixed> $old_record  The record before the company was looked up again.
+	 * @param string              $part_key    The part's key.
+	 * @param int                 $maximum_age Seconds.
+	 * @return bool
+	 */
+	private function is_part_current( array $record, array $old_record, string $part_key, int $maximum_age ): bool {
+		$part       = $record['parts'][ $part_key ];
+		$is_fetched = '' === $part['error'] && ! is_null( $part['data'] ) && time() - $part['tried_at'] < $maximum_age;
+
+		return $is_fetched && $record['node'] === $old_record['node'] && $this->get_part_path( $record, $part_key ) === $this->get_part_path( $old_record, $part_key );
 	}
 
 	/**
@@ -203,7 +239,7 @@ class Company_Store {
 		foreach ( $this->get_all() as $option_name => $record ) {
 			if ( time() - $record['used_at'] > COMPANY_UNUSED_AFTER ) {
 				delete_option( $option_name );
-				unset( $this->records[ $option_name ] );
+				unset( $this->records[ $option_name ], $this->known_records[ $option_name ] );
 			}
 		}
 
@@ -302,7 +338,7 @@ class Company_Store {
 
 		foreach ( $node_list->get_nodes() as $node ) {
 			$answer    = $this->ask_for_company( $node, $record['domain'] );
-			$candidate = ANSWER_FOUND === $answer->outcome ? Plugin::instance()->get_company_reader()->read_company( $answer->data ) : null;
+			$candidate = ANSWER_FOUND === $answer->outcome ? $answer->data : null;
 
 			if ( ! is_null( $candidate ) ) {
 				// Another company on the same domain is only a stand-in; one at the domain's root is the best of those.
@@ -313,7 +349,7 @@ class Company_Store {
 			} elseif ( ANSWER_REJECTED === $answer->outcome ) {
 				$is_rejected = true;
 			} elseif ( ANSWER_MISSING !== $answer->outcome ) {
-				$error = '' === $answer->reason ? 'Unreadable answer from ' . $node['slug'] : $answer->reason;
+				$error = $answer->reason;
 			} else {
 				// This node doesn't hold it.
 			}
@@ -350,14 +386,14 @@ class Company_Store {
 	 */
 	private function ask_saved_node( array $record, array $node ): array {
 		$answer  = $this->ask_for_company( $node, $record['domain'] );
-		$company = ANSWER_FOUND === $answer->outcome ? Plugin::instance()->get_company_reader()->read_company( $answer->data ) : null;
+		$company = ANSWER_FOUND === $answer->outcome ? $answer->data : null;
 
 		if ( ! is_null( $company ) && ( $company['is_exact'] || $company['id'] === $record['company']['id'] ) ) {
 			$record = $this->apply_company( $record, $company, $node['slug'] );
 		} elseif ( ! is_null( $company ) || ANSWER_MISSING === $answer->outcome ) {
 			$record = $this->search( $record );
 		} else {
-			$record['last_error'] = '' === $answer->reason ? 'Unreadable answer from ' . $node['slug'] : $answer->reason;
+			$record['last_error'] = $answer->reason;
 		}
 
 		return $record;
@@ -385,10 +421,13 @@ class Company_Store {
 	 * @return array<string,mixed> The updated record.
 	 */
 	private function apply_company( array $record, array $company, string $node_slug ): array {
-		$is_same_company = COMPANY_STATUS_FOUND === $record['status'] && $record['company']['name'] === $company['name'];
+		$has_new_node = $record['node'] !== $node_slug;
+		$has_new_id   = COMPANY_STATUS_FOUND === $record['status'] && ( $has_new_node || $record['company']['id'] !== $company['id'] );
 
-		// Ids can change when a company moves node, so a changed name as well means a different company.
-		if ( COMPANY_STATUS_FOUND === $record['status'] && $record['company']['id'] !== $company['id'] && ! $is_same_company ) {
+		// Each node has ids of its own, so a company that moves gets a new one. Branches share a name, so only an exact match on both nodes shows it's the same company.
+		$has_moved = $has_new_id && $has_new_node && $record['company']['name'] === $company['name'] && $record['company']['is_exact'] && $company['is_exact'];
+
+		if ( $has_new_id && ! $has_moved ) {
 			$record['parts'] = array_map( array( $this, 'get_empty_part' ), $record['parts'] );
 		}
 
@@ -442,27 +481,35 @@ class Company_Store {
 	 * @return array{data: ?array, tried_at: int, retry_at: int, used_at: int, error: string}
 	 */
 	private function fetch_part( array $record, string $part_key ): array {
-		$part   = array_merge( $record['parts'][ $part_key ] ?? $this->get_empty_part(), $this->get_attempt_times() );
+		$part   = $record['parts'][ $part_key ] ?? $this->get_empty_part();
 		$reader = Plugin::instance()->get_company_reader();
 		$node   = Plugin::instance()->get_node_list()->get_node( $record['node'] );
 		$path   = $this->get_part_path( $record, $part_key );
 
 		if ( '' === $path ) {
 			// The company has no widget or seal, so there is nothing to ask for.
+			$part          = array_merge( $part, $this->get_attempt_times() );
 			$part['data']  = array();
 			$part['error'] = '';
 		} elseif ( is_null( $node ) ) {
+			$part          = array_merge( $part, $this->get_attempt_times() );
 			$part['error'] = 'The node ' . $record['node'] . ' is no longer listed';
 		} else {
-			$answer = Plugin::instance()->get_api_client()->ask_node( $node, $path );
+			$method = match ( $part_key ) {
+				PART_SOURCES => 'read_sources',
+				PART_SEAL    => 'read_seal',
+				default      => 'read_reviews',
+			};
+			$answer = Plugin::instance()->get_api_client()->ask_node( $node, $path, array( $reader, $method ) );
+
+			// A part that wasn't asked for keeps its old time, which puts it first in the next refresh.
+			if ( $answer->is_asked ) {
+				$part = array_merge( $part, $this->get_attempt_times() );
+			}
 
 			if ( ANSWER_FOUND === $answer->outcome ) {
 				$part['error'] = '';
-				$part['data']  = match ( $part_key ) {
-					PART_SOURCES => $reader->read_sources( $answer->data ),
-					PART_SEAL    => $reader->read_seal( $answer->data ),
-					default      => $reader->read_reviews( $answer->data ),
-				};
+				$part['data']  = $answer->data;
 			} else {
 				$part['error']    = $answer->reason;
 				$part['retry_at'] = ANSWER_UNKNOWN === $answer->outcome ? $this->get_next_attempt( $record['node'] ) : time() + COMPANY_MISSING_WAIT;
@@ -521,7 +568,7 @@ class Company_Store {
 		// Each piece is encoded on its own, so the slashes between them survive.
 		$encoded_domain = implode( '/', array_map( 'rawurlencode', array_map( 'rawurldecode', explode( '/', $domain ) ) ) );
 
-		return Plugin::instance()->get_api_client()->ask_node( $node, sprintf( API_PATH_COMPANY, $encoded_domain ) );
+		return Plugin::instance()->get_api_client()->ask_node( $node, sprintf( API_PATH_COMPANY, $encoded_domain ), array( Plugin::instance()->get_company_reader(), 'read_company' ) );
 	}
 
 	/**
@@ -546,9 +593,8 @@ class Company_Store {
 	 */
 	private function claim_search( array $record ): array {
 		$record['search_after'] = time() + NODE_WAITS[0];
-		$this->save( $record );
 
-		return $record;
+		return $this->save( $record );
 	}
 
 	/**
@@ -621,11 +667,7 @@ class Company_Store {
 			$is_changed                              = true;
 		}
 
-		if ( $is_changed ) {
-			$this->save( $record );
-		}
-
-		return $record;
+		return $is_changed ? $this->save( $record ) : $record;
 	}
 
 	/**
@@ -656,28 +698,114 @@ class Company_Store {
 				'last_error'    => '',
 			);
 
-			$this->records[ $option_name ] = is_array( $stored ) ? array_merge( $empty, $stored ) : $empty;
+			$this->records[ $option_name ]       = is_array( $stored ) ? array_merge( $empty, $stored ) : $empty;
+			$this->known_records[ $option_name ] = $this->records[ $option_name ];
 		}
 
 		return $this->records[ $option_name ];
 	}
 
 	/**
-	 * Store a record, dropping choices of reviews that nothing has shown for a month.
+	 * Store a record, keeping what other requests have stored since this one read it.
+	 *
+	 * Choices of reviews that nothing has shown for a month are dropped.
 	 *
 	 * @since 2.0.0
 	 * @param array<string,mixed> $record The record.
+	 * @return array<string,mixed> The record as stored.
 	 */
-	private function save( array $record ): void {
+	private function save( array $record ): array {
+		$option_name = $this->get_option_name( $record['domain'] );
+		$stored      = $this->read_stored( $option_name );
+		$known       = $this->known_records[ $option_name ] ?? null;
+
+		if ( is_array( $stored ) && is_array( $known ) ) {
+			$record = $this->merge_records( $record, $known, array_merge( $known, $stored ) );
+		}
+
 		foreach ( $record['parts'] as $part_key => $part ) {
 			if ( $part['used_at'] > 0 && time() - $part['used_at'] > COMPANY_UNUSED_AFTER ) {
 				unset( $record['parts'][ $part_key ] );
 			}
 		}
 
-		$option_name                   = $this->get_option_name( $record['domain'] );
-		$this->records[ $option_name ] = $record;
+		$this->records[ $option_name ]       = $record;
+		$this->known_records[ $option_name ] = $record;
 		update_option( $option_name, $record, false );
+
+		return $record;
+	}
+
+	/**
+	 * Read an option from the database, not from the copy WordPress read earlier in this request.
+	 *
+	 * @since 2.0.0
+	 * @param string $option_name The option.
+	 * @return mixed False when it isn't there.
+	 */
+	private function read_stored( string $option_name ): mixed {
+		$missing_options = wp_cache_get( 'notoptions', 'options' );
+
+		if ( is_array( $missing_options ) && isset( $missing_options[ $option_name ] ) ) {
+			unset( $missing_options[ $option_name ] );
+			wp_cache_set( 'notoptions', $missing_options, 'options' );
+		}
+
+		wp_cache_delete( $option_name, 'options' );
+
+		return get_option( $option_name );
+	}
+
+	/**
+	 * Put this request's changes to a record on top of what is stored now.
+	 *
+	 * @since 2.0.0
+	 * @param array<string,mixed> $record This request's record.
+	 * @param array<string,mixed> $known  The record before this request's changes.
+	 * @param array<string,mixed> $stored The record as stored now.
+	 * @return array<string,mixed>
+	 */
+	private function merge_records( array $record, array $known, array $stored ): array {
+		$get_identity = fn( array $source ): string => $source['node'] . '|' . ( $source['company']['id'] ?? '' );
+
+		if ( $get_identity( $record ) === $get_identity( $stored ) ) {
+			$merged          = $this->merge_changes( $record, $known, $stored );
+			$merged['parts'] = $stored['parts'];
+
+			foreach ( $record['parts'] as $part_key => $part ) {
+				$merged['parts'][ $part_key ] = $this->merge_changes( $part, $known['parts'][ $part_key ] ?? array(), $stored['parts'][ $part_key ] ?? array() );
+
+				// Another request may have fetched this part while this one was only about to.
+				$merged['parts'][ $part_key ]['data'] ??= $stored['parts'][ $part_key ]['data'] ?? null;
+			}
+		} elseif ( $get_identity( $record ) === $get_identity( $known ) ) {
+			// Another request found that the company has changed, so what this one fetched belongs to the old one.
+			$merged = $stored;
+		} else {
+			// This request found the change, so what's stored belongs to the old company.
+			$merged = $record;
+		}
+
+		return $merged;
+	}
+
+	/**
+	 * Merge one level of values: those this request changed, and the stored ones otherwise.
+	 *
+	 * @since 2.0.0
+	 * @param array<string,mixed> $values This request's values.
+	 * @param array<string,mixed> $known  The values before its changes.
+	 * @param array<string,mixed> $stored The values stored now.
+	 * @return array<string,mixed>
+	 */
+	private function merge_changes( array $values, array $known, array $stored ): array {
+		foreach ( $values as $name => $value ) {
+			if ( array_key_exists( $name, $stored ) && array_key_exists( $name, $known ) && $value === $known[ $name ] ) {
+				$values[ $name ] = $stored[ $name ];
+			}
+		}
+
+		return $values;
 	}
 
 	/**

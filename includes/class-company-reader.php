@@ -56,12 +56,17 @@ class Company_Reader {
 	 *
 	 * @since 2.0.0
 	 * @param array $data Decoded answer.
-	 * @return array<int,array<string,mixed>>
+	 * @return ?array<int,array<string,mixed>> Null when it isn't a feed. A feed with no reviews is an empty array.
 	 */
-	public function read_reviews( array $data ): array {
+	public function read_reviews( array $data ): ?array {
+		$entries = $this->read_list( $data['reviews'] ?? null, fn( array $entry ): bool => $this->read_int( $entry, 'id' ) > 0 );
 		$reviews = array();
 
-		foreach ( $this->read_list( $data['reviews'] ?? null ) as $entry ) {
+		if ( is_null( $entries ) ) {
+			return null;
+		}
+
+		foreach ( $entries as $entry ) {
 			$rating            = $this->read_rating( $entry, 'rating' );
 			$is_recommendation = RATING_MODEL_RECOMMENDATION === $this->read_text( $entry, 'rating_model' );
 			$is_recommended    = null;
@@ -99,14 +104,18 @@ class Company_Reader {
 	 *
 	 * @since 2.0.0
 	 * @param array $data Decoded answer.
-	 * @return array<int,array<string,mixed>>
+	 * @return ?array<int,array<string,mixed>> Null when it isn't a list of sources. An empty list is an empty array.
 	 */
-	public function read_sources( array $data ): array {
+	public function read_sources( array $data ): ?array {
+		$entries = $this->read_list( $data, fn( array $entry ): bool => is_array( $entry['platform'] ?? null ) && '' !== $this->read_text( $entry['platform'], 'slug' ) && '' !== $this->read_text( $entry['platform'], 'display_name' ) );
 		$sources = array();
 
-		foreach ( $this->read_list( $data ) as $entry ) {
-			$platform = is_array( $entry['platform'] ?? null ) ? $entry['platform'] : array();
+		if ( is_null( $entries ) ) {
+			return null;
+		}
 
+		foreach ( $entries as $entry ) {
+			$platform  = $entry['platform'];
 			$sources[] = array(
 				'slug'           => $this->read_text( $platform, 'slug' ),
 				'reviews_slug'   => $this->read_text( $platform, 'reviews_slug' ),
@@ -130,10 +139,10 @@ class Company_Reader {
 	 *
 	 * @since 2.0.0
 	 * @param array $data Decoded answer.
-	 * @return array{image_url: string, width: int, height: int, link_url: string, alt_text: string}
+	 * @return ?array{image_url: string, width: int, height: int, link_url: string, alt_text: string} Null when it isn't a seal.
 	 */
-	public function read_seal( array $data ): array {
-		return array(
+	public function read_seal( array $data ): ?array {
+		return '' === $this->read_text( $data, 'seal_image_url' ) ? null : array(
 			'image_url' => $this->read_text( $data, 'seal_image_url' ),
 			'width'     => $this->read_int( $data, 'seal_image_width' ),
 			'height'    => $this->read_int( $data, 'seal_image_height' ),
@@ -143,14 +152,18 @@ class Company_Reader {
 	}
 
 	/**
-	 * Get the entries of a list that are arrays themselves.
+	 * Get the entries of a list that have their essential fields.
 	 *
 	 * @since 2.0.0
-	 * @param mixed $value Value to read.
-	 * @return array<int,array>
+	 * @param mixed    $value     Value to read.
+	 * @param callable $is_usable Checks an entry, given as an array.
+	 * @return ?array<int,array> Null when it isn't a list, or nothing in it can be read.
 	 */
-	private function read_list( mixed $value ): array {
-		return is_array( $value ) ? array_values( array_filter( $value, 'is_array' ) ) : array();
+	private function read_list( mixed $value, callable $is_usable ): ?array {
+		$is_list = is_array( $value ) && array_is_list( $value );
+		$entries = $is_list ? array_values( array_filter( $value, fn( mixed $entry ): bool => is_array( $entry ) && $is_usable( $entry ) ) ) : array();
+
+		return $is_list && ( array() === $value || array() !== $entries ) ? $entries : null;
 	}
 
 	/**

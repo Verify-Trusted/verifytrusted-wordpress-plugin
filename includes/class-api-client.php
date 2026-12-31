@@ -55,20 +55,25 @@ class Api_Client {
 	 * @since 2.0.0
 	 * @param array{slug: string, api_url: string} $node The node.
 	 * @param string                               $path Path and query, starting with a slash.
-	 * @return Api_Answer
+	 * @param callable                             $reader Turns the decoded JSON into the plugin's own data, or null when it can't be read.
+	 * @return Api_Answer With the reader's data. An answer it can't read is a failure of the node.
 	 */
-	public function ask_node( array $node, string $path ): Api_Answer {
+	public function ask_node( array $node, string $path, callable $reader ): Api_Answer {
 		$retry_at = $this->get_retry_time( $node['slug'] );
 
 		if ( $retry_at > time() && ! $this->is_wait_ignored ) {
-			return new Api_Answer( ANSWER_UNKNOWN, array(), 'Waiting before asking ' . $node['slug'] . ' again' );
+			return new Api_Answer( ANSWER_UNKNOWN, array(), 'Waiting before asking ' . $node['slug'] . ' again', false );
 		}
 
-		$is_out_of_time = $this->seconds_left < REQUEST_TIMEOUT_MIN;
-		$answer         = $this->get_json( $node['api_url'] . $path );
+		$answer = $this->get_json( $node['api_url'] . $path );
+
+		if ( ANSWER_FOUND === $answer->outcome ) {
+			$data   = $reader( $answer->data );
+			$answer = is_array( $data ) ? new Api_Answer( ANSWER_FOUND, $data ) : new Api_Answer( ANSWER_UNKNOWN, array(), 'Unreadable answer from ' . $node['api_url'] . $path );
+		}
 
 		// Running out of time says nothing about this node, as it wasn't asked.
-		if ( ! $is_out_of_time ) {
+		if ( $answer->is_asked ) {
 			$this->record_outcome( $node['slug'], ANSWER_UNKNOWN !== $answer->outcome );
 		}
 
@@ -84,7 +89,7 @@ class Api_Client {
 	 */
 	public function get_json( string $url ): Api_Answer {
 		if ( $this->seconds_left < REQUEST_TIMEOUT_MIN ) {
-			return new Api_Answer( ANSWER_UNKNOWN, array(), 'Out of time before asking ' . $url );
+			return new Api_Answer( ANSWER_UNKNOWN, array(), 'Out of time before asking ' . $url, false );
 		}
 
 		$started_at = microtime( true );
