@@ -351,7 +351,6 @@ class Plugin {
 		add_action( 'shutdown', array( $this->get_company_store(), 'refresh_overdue' ), PHP_INT_MAX );
 
 		// Front end.
-		add_action( 'init', array( $this, 'load_textdomain' ) );
 		add_action( 'init', array( $this->get_loader_shortcode(), 'register' ) );
 		add_action( 'init', array( $this->get_blocks(), 'register' ) );
 		add_action( 'wp_enqueue_scripts', array( $this->get_blocks(), 'enqueue_early_style' ) );
@@ -376,14 +375,5 @@ class Plugin {
 		if ( ! wp_next_scheduled( EVENT_DAILY ) ) {
 			wp_schedule_event( time() + wp_rand( MINUTE_IN_SECONDS, DAY_IN_SECONDS ), 'daily', EVENT_DAILY );
 		}
-	}
-
-	/**
-	 * Load the translations bundled in languages/.
-	 *
-	 * @since 2.0.0
-	 */
-	public function load_textdomain(): void {
-		load_plugin_textdomain( 'verifytrusted', false, dirname( VTRUST_BASENAME ) . '/languages' );
 	}
 }

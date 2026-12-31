@@ -342,7 +342,7 @@ class Settings {
 
 		foreach ( Plugin::instance()->get_company_store()->get_all() as $record ) {
 			if ( COMPANY_STATUS_MISSING === $record['status'] ) {
-				$problem = __( 'VerifyTrusted has no company at this address', 'verifytrusted' );
+				$problem = __( 'No company with this website address was found on VerifyTrusted.', 'verifytrusted' );
 			} elseif ( '' !== $record['last_error'] ) {
 				$problem = $record['last_error'];
 			} else {
@@ -354,8 +354,7 @@ class Settings {
 				'name'    => $record['company']['name'] ?? '',
 				'node'    => $node_list->get_node( $record['node'] )['name'] ?? '',
 				'updated' => $record['refreshed_at'] > 0
-					/* translators: %s is a length of time, such as "2 hours" */
-					? sprintf( __( '%s ago', 'verifytrusted' ), human_time_diff( $record['refreshed_at'] ) )
+					? sprintf( /* translators: %s is a length of time, such as "2 hours" */ __( '%s ago', 'verifytrusted' ), human_time_diff( $record['refreshed_at'] ) )
 					: '',
 				'problem' => $problem,
 			);

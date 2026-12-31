@@ -61,7 +61,7 @@ settings_fields( SETTINGS_GROUP );
 echo '<table class="form-table" role="presentation"><tbody>';
 
 if ( '' === $site_company['domain'] ) {
-	$vtrust_company_note = __( 'This site’s address isn’t a public website, so type a company in each block or shortcode.', 'verifytrusted' );
+	$vtrust_company_note = __( 'This site’s address isn’t a public website, so give each block or shortcode your company’s website address.', 'verifytrusted' );
 } elseif ( 'option' === $site_company['origin'] ) {
 	$vtrust_company_note = __( 'From your earlier settings. Blocks and shortcodes use it unless you give them another company.', 'verifytrusted' );
 } else {

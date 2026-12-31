@@ -47,9 +47,12 @@ the development site's theme.
 
 ## Translations
 
-wp-translate scans the whole plugin directory, `archive/` and `dist/` included. Move both out of
-the plugin directory before running it. Don't translate until 2.0.0 is ready: the strings are
-still changing.
+wp-translate scans the whole plugin directory, `archive/` and `dist/` included. Run it on a clean copy
+made with `rsync --exclude-from=.distignore`, then copy `languages/` back. Read what it wrote: short labels
+often come out wrong. Corrections made in a `.po` file are kept by later runs. Compile them with
+`wp i18n make-mo languages`.
+
+There is no `load_plugin_textdomain()` call: WordPress loads `languages/` from the plugin header.
 
 <!-- wp-translate:begin v=1.2.0 hash=cc428c1519d1027f5ca74b77fe7211824625d9eb593f2af9080e47386ed34cc2 -->
 ## Translating this plugin (wp-translate conventions)

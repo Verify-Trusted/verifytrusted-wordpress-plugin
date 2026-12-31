@@ -1,0 +1,682 @@
+# Copyright (C) 2026 Verify Trusted
+# This file is distributed under the GPLv2 or later.
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-31T12:05:40+00:00\n"
+"Project-Id-Version: Verify Trusted Reviews 1.5.15\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/verifytrusted\n"
+"X-Domain: verifytrusted\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Plugin Name of the plugin
+#: verifytrusted.php:3
+msgid "Verify Trusted Reviews"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: verifytrusted.php:4
+msgid "https://www.verifytrusted.com/"
+msgstr ""
+
+#. Description of the plugin
+#: verifytrusted.php:5
+msgid "Display aggregated reviews from Verify Trusted on your site."
+msgstr ""
+
+#. Author of the plugin
+#: verifytrusted.php:9
+msgid "Verify Trusted"
+msgstr ""
+
+#: includes/class-abilities.php:115
+msgid "Show a company’s reviews, review totals and trust seal."
+msgstr ""
+
+#: includes/class-abilities.php:157
+msgid "Look up a company on VerifyTrusted"
+msgstr ""
+
+#: includes/class-abilities.php:158
+msgid "Finds a company by its website address and returns its rating, its number of reviews, the review sites they come from, and whether it has a trust seal. Use it first, to check there is something to show."
+msgstr ""
+
+#: includes/class-abilities.php:181
+msgid "List the options of the VerifyTrusted blocks"
+msgstr ""
+
+#: includes/class-abilities.php:182
+msgid "Returns the blocks that show reviews, review totals and the trust seal, with each one’s shortcode and every option it takes."
+msgstr ""
+
+#: includes/class-abilities.php:217
+msgid "Build a VerifyTrusted block"
+msgstr ""
+
+#: includes/class-abilities.php:218
+msgid "Checks the options for a block and returns its markup to put in a page, the matching shortcode, and a preview of the HTML. It doesn’t change any content. Read the warnings before using the markup, and pass the recommendations on to the site owner."
+msgstr ""
+
+#: includes/class-blocks.php:208
+msgid "There are no reviews to show yet."
+msgstr ""
+
+#: includes/class-blocks.php:225
+msgid "There are no reviews to count yet."
+msgstr ""
+
+#: includes/class-blocks.php:240
+msgid "This company has no trust seal yet."
+msgstr ""
+
+#. translators: %s is what the user typed
+#: includes/class-blocks.php:338
+#, php-format
+msgid "“%s” isn’t a website address. Type one like example.com in the block’s settings."
+msgstr ""
+
+#. translators: %s is a company's domain, such as example.com
+#: includes/class-blocks.php:344
+#, php-format
+msgid "VerifyTrusted has no company at %s. If yours is under another address, type it in the block’s settings."
+msgstr ""
+
+#: includes/class-blocks.php:350
+msgid "VerifyTrusted couldn’t be reached just now. Try again in a minute. Visitors don’t see this message."
+msgstr ""
+
+#: includes/class-blocks.php:364
+msgctxt "settings heading; whose reviews to show"
+msgid "Company"
+msgstr ""
+
+#: includes/class-blocks.php:365
+msgid "Company website"
+msgstr ""
+
+#. translators: {company} is replaced by a domain, such as example.com. Keep it as it is.
+#: includes/class-blocks.php:367
+msgid "Leave empty to use {company}."
+msgstr ""
+
+#: includes/class-blocks.php:368
+msgid "Type your company’s website, such as example.com."
+msgstr ""
+
+#. translators: {name} is replaced by a company's name. Keep it as it is.
+#: includes/class-blocks.php:370
+msgid "Showing reviews for {name}."
+msgstr ""
+
+#: includes/class-blocks.php:371
+msgctxt "settings heading; which reviews to show"
+msgid "Reviews"
+msgstr ""
+
+#: includes/class-blocks.php:372
+msgctxt "how the review cards are arranged"
+msgid "Layout"
+msgstr ""
+
+#: includes/class-blocks.php:373
+msgctxt "layout; cards that slide sideways"
+msgid "Carousel"
+msgstr ""
+
+#: includes/class-blocks.php:374
+msgctxt "layout; cards in rows and columns"
+msgid "Grid"
+msgstr ""
+
+#: includes/class-blocks.php:375
+msgctxt "layout; one card under another"
+msgid "List"
+msgstr ""
+
+#: includes/class-blocks.php:376
+msgid "Set the number of reviews"
+msgstr ""
+
+#: includes/class-blocks.php:377
+msgid "When off, the number set in your VerifyTrusted account is used."
+msgstr ""
+
+#: includes/class-blocks.php:378
+msgid "Number of reviews"
+msgstr ""
+
+#: includes/class-blocks.php:379
+msgctxt "the order reviews are shown in"
+msgid "Sort by"
+msgstr ""
+
+#: includes/class-blocks.php:380
+msgid "As set in VerifyTrusted"
+msgstr ""
+
+#: includes/class-blocks.php:381
+msgid "Most relevant first"
+msgstr ""
+
+#: includes/class-blocks.php:382
+msgid "Newest first"
+msgstr ""
+
+#: includes/class-blocks.php:383
+msgid "Highest rated first"
+msgstr ""
+
+#: includes/class-blocks.php:384
+msgid "Lowest rated first"
+msgstr ""
+
+#: includes/class-blocks.php:385
+msgid "Only show reviews from"
+msgstr ""
+
+#: includes/class-blocks.php:386
+msgid "Tick none to show them all."
+msgstr ""
+
+#: includes/class-blocks.php:387
+msgctxt "settings heading; cards side by side"
+msgid "Columns"
+msgstr ""
+
+#: includes/class-blocks.php:388
+msgctxt "number of columns on"
+msgid "Wide screens"
+msgstr ""
+
+#: includes/class-blocks.php:389
+msgctxt "number of columns on"
+msgid "Tablets"
+msgstr ""
+
+#: includes/class-blocks.php:390
+msgctxt "number of columns on"
+msgid "Phones"
+msgstr ""
+
+#: includes/class-blocks.php:391
+msgctxt "settings heading; parts of a review card"
+msgid "What to show"
+msgstr ""
+
+#: includes/class-blocks.php:392
+msgid "Overall rating"
+msgstr ""
+
+#: includes/class-blocks.php:393
+msgid "Show the overall rating"
+msgstr ""
+
+#: includes/class-blocks.php:394
+msgctxt "left, center or right"
+msgid "Alignment"
+msgstr ""
+
+#: includes/class-blocks.php:395
+msgctxt "alignment"
+msgid "Left"
+msgstr ""
+
+#: includes/class-blocks.php:396
+msgctxt "alignment"
+msgid "Center"
+msgstr ""
+
+#: includes/class-blocks.php:397
+msgctxt "alignment"
+msgid "Right"
+msgstr ""
+
+#: includes/class-blocks.php:398
+msgid "Text size"
+msgstr ""
+
+#: includes/class-blocks.php:399
+msgctxt "how bold the text is"
+msgid "Text weight"
+msgstr ""
+
+#: includes/class-blocks.php:400
+msgctxt "text weight"
+msgid "Normal"
+msgstr ""
+
+#: includes/class-blocks.php:401
+msgctxt "text weight"
+msgid "Bold"
+msgstr ""
+
+#: includes/class-blocks.php:402
+msgid "Space below"
+msgstr ""
+
+#: includes/class-blocks.php:403
+msgctxt "color setting; the text of the overall rating"
+msgid "Overall rating"
+msgstr ""
+
+#: includes/class-blocks.php:404
+msgctxt "shown in bold before the reason to turn a setting on"
+msgid "Recommended."
+msgstr ""
+
+#: includes/class-blocks.php:405
+msgid "Link to your reputation page"
+msgstr ""
+
+#: includes/class-blocks.php:406
+msgid "It helps search engines find your reputation page, and lets visitors read all of your reviews."
+msgstr ""
+
+#: includes/class-blocks.php:407
+msgid "Link text"
+msgstr ""
+
+#: includes/class-blocks.php:409
+msgid "Reviewer’s picture or initials"
+msgstr ""
+
+#: includes/class-blocks.php:410
+msgid "Use photos"
+msgstr ""
+
+#: includes/class-blocks.php:411
+msgid "Photos load from the review site, such as Google. When off, only initials are shown."
+msgstr ""
+
+#: includes/class-blocks.php:412
+#: includes/class-blocks.php:431
+msgctxt "when a review was written"
+msgid "Date"
+msgstr ""
+
+#: includes/class-blocks.php:413
+msgid "Review site"
+msgstr ""
+
+#: includes/class-blocks.php:414
+msgid "Lines of text before “Read more”"
+msgstr ""
+
+#: includes/class-blocks.php:415
+msgid "Use 0 to show every review in full."
+msgstr ""
+
+#: includes/class-blocks.php:416
+msgid "Link to each review site"
+msgstr ""
+
+#: includes/class-blocks.php:417
+msgid "Visitors can read the reviews where they were written."
+msgstr ""
+
+#: includes/class-blocks.php:418
+msgctxt "settings heading; the look of review cards"
+msgid "Cards"
+msgstr ""
+
+#: includes/class-blocks.php:419
+msgid "Shadow"
+msgstr ""
+
+#: includes/class-blocks.php:420
+msgid "Space inside cards"
+msgstr ""
+
+#: includes/class-blocks.php:421
+msgid "Space between cards"
+msgstr ""
+
+#: includes/class-blocks.php:422
+msgid "Rounded corners"
+msgstr ""
+
+#: includes/class-blocks.php:423
+msgid "Border width"
+msgstr ""
+
+#: includes/class-blocks.php:424
+msgctxt "settings heading; text and picture sizes"
+msgid "Sizes"
+msgstr ""
+
+#: includes/class-blocks.php:425
+msgid "Reviewer’s picture"
+msgstr ""
+
+#: includes/class-blocks.php:426
+msgid "Picture shape"
+msgstr ""
+
+#: includes/class-blocks.php:427
+msgctxt "picture shape"
+msgid "Circle"
+msgstr ""
+
+#: includes/class-blocks.php:428
+msgctxt "picture shape"
+msgid "Rounded square"
+msgstr ""
+
+#: includes/class-blocks.php:429
+msgctxt "picture shape"
+msgid "Square"
+msgstr ""
+
+#: includes/class-blocks.php:430
+msgid "Reviewer’s name"
+msgstr ""
+
+#: includes/class-blocks.php:432
+msgid "Review text"
+msgstr ""
+
+#: includes/class-blocks.php:433
+msgid "Review site’s logo"
+msgstr ""
+
+#: includes/class-blocks.php:434
+msgid "Card colors"
+msgstr ""
+
+#: includes/class-blocks.php:435
+msgctxt "color setting; behind a review card"
+msgid "Background"
+msgstr ""
+
+#: includes/class-blocks.php:436
+msgctxt "color setting"
+msgid "Border"
+msgstr ""
+
+#: includes/class-blocks.php:437
+msgctxt "color setting; rating stars"
+msgid "Stars"
+msgstr ""
+
+#: includes/class-blocks.php:438
+msgctxt "color setting; the reviewer recommends the company"
+msgid "Recommends"
+msgstr ""
+
+#: includes/class-blocks.php:439
+msgctxt "color setting; the reviewer does not recommend the company"
+msgid "Doesn’t recommend"
+msgstr ""
+
+#: includes/class-blocks.php:440
+msgctxt "settings heading; the trust seal image"
+msgid "Seal"
+msgstr ""
+
+#: includes/class-blocks.php:441
+msgid "Width"
+msgstr ""
+
+#: includes/class-blocks.php:442
+msgid "The seal tells visitors to click it, but it isn’t a link yet. Turn on the link above."
+msgstr ""
+
+#. translators: 1: rating, such as 4.5, 2: highest possible rating
+#: includes/class-markup.php:33
+#, php-format
+msgid "Rated %1$s out of %2$s"
+msgstr ""
+
+#: includes/class-markup.php:54
+msgctxt "verb; the reviewer recommends the company"
+msgid "Recommends"
+msgstr ""
+
+#: includes/class-markup.php:55
+msgctxt "verb; the reviewer does not recommend the company"
+msgid "Doesn’t recommend"
+msgstr ""
+
+#. translators: %s is a company's name
+#: includes/class-review-cards.php:96
+#, php-format
+msgid "Reviews of %s"
+msgstr ""
+
+#: includes/class-review-cards.php:98
+msgid "Previous reviews"
+msgstr ""
+
+#: includes/class-review-cards.php:99
+msgid "Next reviews"
+msgstr ""
+
+#: includes/class-review-cards.php:119
+msgid "View reputation page"
+msgstr ""
+
+#. translators: %s is a number of reviews
+#: includes/class-review-cards.php:139
+#, php-format
+msgid "%s review"
+msgid_plural "%s reviews"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-review-cards.php:166
+msgctxt "reviewer with no name"
+msgid "Anonymous"
+msgstr ""
+
+#: includes/class-review-cards.php:258
+msgctxt "verb; button that shortens a review"
+msgid "Read less"
+msgstr ""
+
+#: includes/class-review-cards.php:259
+msgctxt "verb; button that shows the rest of a review"
+msgid "Read more"
+msgstr ""
+
+#. translators: %s is a review site, such as Google
+#: includes/class-review-cards.php:278
+#, php-format
+msgid "Posted on %s"
+msgstr ""
+
+#. translators: %s is the plugin name, VerifyTrusted
+#: includes/class-settings.php:287
+#, php-format
+msgid "%s Settings"
+msgstr ""
+
+#: includes/class-settings.php:322
+msgid "You are not allowed to do this."
+msgstr ""
+
+#: includes/class-settings.php:345
+msgid "No company with this website address was found on VerifyTrusted."
+msgstr ""
+
+#. translators: %s is a length of time, such as "2 hours"
+#: includes/class-settings.php:357
+#, php-format
+msgid "%s ago"
+msgstr ""
+
+#: includes/class-settings.php:423
+msgctxt "plugin action link"
+msgid "Settings"
+msgstr ""
+
+#. translators: 1: number of reviews, 2: review site, such as Google
+#: includes/class-source-totals.php:91
+#, php-format
+msgid "%1$s review on %2$s"
+msgid_plural "%1$s reviews on %2$s"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-trust-seal.php:41
+msgid "VerifyTrusted trust seal"
+msgstr ""
+
+#: views/settings-page.php:27
+msgid "Your reviews are up to date."
+msgstr ""
+
+#: views/settings-page.php:27
+msgid "Your site seems to have a page cache, so clear that too if a page still shows old reviews."
+msgstr ""
+
+#: views/settings-page.php:35
+msgid "Some reviews couldn’t be refreshed. Your pages still show the previous copy."
+msgstr ""
+
+#. translators: %s is one or more host names, such as api.example.com
+#: views/settings-page.php:50
+#, php-format
+msgid "Your site keeps failing to reach %s. If this lasts more than a few hours, ask your web host whether it blocks outgoing requests. If it does, paste the script from your VerifyTrusted account into a Custom HTML block instead."
+msgstr ""
+
+#: views/settings-page.php:64
+msgid "This site’s address isn’t a public website, so give each block or shortcode your company’s website address."
+msgstr ""
+
+#: views/settings-page.php:66
+msgid "From your earlier settings. Blocks and shortcodes use it unless you give them another company."
+msgstr ""
+
+#: views/settings-page.php:68
+msgid "Your site’s address. Blocks and shortcodes use it unless you give them another company."
+msgstr ""
+
+#: views/settings-page.php:73
+msgid "Your company"
+msgstr ""
+
+#: views/settings-page.php:81
+msgid "Refresh reviews every"
+msgstr ""
+
+#: views/settings-page.php:85
+msgctxt "unit after a number field"
+msgid "hours"
+msgstr ""
+
+#: views/settings-page.php:86
+msgid "Your site keeps a copy of your reviews, so pages load quickly."
+msgstr ""
+
+#: views/settings-page.php:91
+msgctxt "settings heading; removing the plugin"
+msgid "Uninstall"
+msgstr ""
+
+#: views/settings-page.php:94
+msgid "Delete all plugin data when the plugin is deleted"
+msgstr ""
+
+#: views/settings-page.php:101
+msgid "Stored reviews"
+msgstr ""
+
+#: views/settings-page.php:104
+msgid "Nothing is stored yet. Add the Review Cards block to a page to see your reviews."
+msgstr ""
+
+#: views/settings-page.php:109
+msgctxt "table heading"
+msgid "Company"
+msgstr ""
+
+#: views/settings-page.php:110
+msgctxt "table heading; which VerifyTrusted server holds the company"
+msgid "Server"
+msgstr ""
+
+#: views/settings-page.php:111
+msgctxt "table heading; when reviews were last fetched"
+msgid "Refreshed"
+msgstr ""
+
+#: views/settings-page.php:112
+msgctxt "table heading; why reviews could not be fetched"
+msgid "Problem"
+msgstr ""
+
+#: views/settings-page.php:132
+msgid "Refresh reviews now"
+msgstr ""
+
+#: assets/blocks/reviews/block.json
+msgctxt "block title"
+msgid "Review Cards"
+msgstr ""
+
+#: assets/blocks/reviews/block.json
+msgctxt "block description"
+msgid "Show your company's VerifyTrusted reviews."
+msgstr ""
+
+#: assets/blocks/reviews/block.json
+#: assets/blocks/source-totals/block.json
+msgctxt "block keyword"
+msgid "reviews"
+msgstr ""
+
+#: assets/blocks/reviews/block.json
+msgctxt "block keyword"
+msgid "testimonials"
+msgstr ""
+
+#: assets/blocks/reviews/block.json
+#: assets/blocks/source-totals/block.json
+msgctxt "block keyword"
+msgid "ratings"
+msgstr ""
+
+#: assets/blocks/source-totals/block.json
+msgctxt "block title"
+msgid "Review Totals"
+msgstr ""
+
+#: assets/blocks/source-totals/block.json
+msgctxt "block description"
+msgid "Show how many reviews your company has on each review site."
+msgstr ""
+
+#: assets/blocks/source-totals/block.json
+msgctxt "block keyword"
+msgid "totals"
+msgstr ""
+
+#: assets/blocks/trust-seal/block.json
+msgctxt "block title"
+msgid "Trust Seal"
+msgstr ""
+
+#: assets/blocks/trust-seal/block.json
+msgctxt "block description"
+msgid "Show your company's VerifyTrusted trust seal."
+msgstr ""
+
+#: assets/blocks/trust-seal/block.json
+msgctxt "block keyword"
+msgid "badge"
+msgstr ""
+
+#: assets/blocks/trust-seal/block.json
+msgctxt "block keyword"
+msgid "rating"
+msgstr ""
+
+#: assets/blocks/trust-seal/block.json
+msgctxt "block keyword"
+msgid "trust"
+msgstr ""
