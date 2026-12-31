@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-31T12:05:41+00:00\n"
+"PO-Revision-Date: 2026-12-31T12:22:46+00:00\n"
 "POT-Creation-Date: 2026-12-31T12:03:30+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "Project-Id-Version: Verify Trusted Reviews 1.5.15\n"
@@ -486,8 +486,9 @@ msgstr "Lire la suite"
 #. translators: %s is a review site, such as Google
 #: includes/class-review-cards.php:278
 #, php-format
+msgctxt "%s is a review site, such as Google; not a date"
 msgid "Posted on %s"
-msgstr "Publié le %s"
+msgstr "Publié sur %s"
 
 #. translators: %s is the plugin name, VerifyTrusted
 #: includes/class-settings.php:287
@@ -524,7 +525,7 @@ msgstr[1] "%1$s avis sur %2$s"
 
 #: includes/class-trust-seal.php:41
 msgid "VerifyTrusted trust seal"
-msgstr "Label de confiance « VerifyTrusted »"
+msgstr "Label de confiance VerifyTrusted"
 
 #: views/settings-page.php:27
 msgid "Your reviews are up to date."

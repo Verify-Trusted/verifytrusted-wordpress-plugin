@@ -4,9 +4,9 @@ All notable changes to the Verify Trusted Reviews plugin are documented here.
 
 ---
 
-## [Unreleased]
+## [2.0.0] - 2026-12-31
 
-The plugin is being rebuilt, for release as 2.0.0. Versions 1.5.x are development versions and aren't published on WordPress.org.
+The plugin has been rebuilt. Your settings and the `[verify_trusted_reviews]` shortcode carry on working. Versions 1.5.x were development versions and weren't published on WordPress.org.
 
 ### Added
 
@@ -19,6 +19,7 @@ The plugin is being rebuilt, for release as 2.0.0. Versions 1.5.x are developmen
 - Optional links to your reputation page, from the overall rating and the trust seal, and to your page on each review site. They are off until you turn them on. We recommend turning them on: links to your reputation page help search engines find it.
 - A setting for how often reviews are refreshed.
 - A Settings link on the Plugins screen.
+- German, French and British English translations of all the new text.
 
 ### Changed
 
@@ -26,9 +27,13 @@ The plugin is being rebuilt, for release as 2.0.0. Versions 1.5.x are developmen
 - The settings page is now under Settings > VerifyTrusted. The old address redirects to it.
 - Deleting the plugin keeps its data, unless the new setting to delete it is ticked. Version 1.4.0 always deleted it.
 
+### Deprecated
+
+- `vtrust_simple_widget_html()`, from version 1. Version 1.4.0 left it out, which stopped pages whose theme calls it. It works again, but use `[verify_trusted_reviews]` or the Review Cards block instead.
+
 ### Removed
 
-- The 1.4.0 source code, ahead of the rebuild. It remains available under the `v1.4.0` tag.
+- The 1.4.0 source code. It remains available under the `v1.4.0` tag.
 
 ---
 

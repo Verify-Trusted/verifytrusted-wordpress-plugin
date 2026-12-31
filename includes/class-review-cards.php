@@ -275,7 +275,7 @@ class Review_Cards {
 			'<div class="verifytrusted-card__source">%s<span>%s</span></div>',
 			Plugin::instance()->get_markup()->get_logo( $review['source_logo'] ),
 			/* translators: %s is a review site, such as Google */
-			esc_html( sprintf( __( 'Posted on %s', 'verifytrusted' ), $review['source_name'] ) )
+			esc_html( sprintf( _x( 'Posted on %s', '%s is a review site, such as Google; not a date', 'verifytrusted' ), $review['source_name'] ) )
 		);
 	}
 

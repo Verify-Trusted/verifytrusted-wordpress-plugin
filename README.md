@@ -10,8 +10,6 @@ Show your company's [VerifyTrusted](https://www.verifytrusted.com/) reviews on y
 
 VerifyTrusted collects a company's reviews from Google, Facebook, Trustpilot and other sources in one place. This plugin puts them on your site, as blocks or shortcodes. It's for VerifyTrusted customers, and for the people who build their websites.
 
-**Version 2 is still being built.** This branch holds the development version. For the current release, use [WordPress.org](https://wordpress.org/plugins/verifytrusted/) or the `v1.4.0` tag.
-
 ## What it shows
 
 - **Review Cards:** your reviews, as a carousel, grid or list
@@ -38,6 +36,7 @@ If your site's address is the one VerifyTrusted knows you by, your reviews appea
 - [Abilities API](docs/developers/abilities.md): letting AI agents add the blocks
 - [How it works](docs/developers/how-it-works.md): finding a company, stored copies and failures
 - [CHANGELOG.md](CHANGELOG.md): what has changed in each version
+- [Security policy](SECURITY.md): how to report a vulnerability
 
 ## Licence
 

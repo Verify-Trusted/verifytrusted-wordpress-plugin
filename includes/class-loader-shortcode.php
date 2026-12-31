@@ -34,19 +34,32 @@ class Loader_Shortcode {
 	 * @return string Empty in the admin area, during AJAX, or when the company has no known widget.
 	 */
 	public function render( mixed $attributes = '' ): string {
+		$typed_company = is_array( $attributes ) && is_string( $attributes['company'] ?? null ) ? trim( $attributes['company'] ) : '';
+
+		return $this->get_html( $typed_company );
+	}
+
+	/**
+	 * Get the loader script and the element around it.
+	 *
+	 * @since 2.0.0
+	 * @param string $typed_company A company's website; '' for the site's own.
+	 * @param array  $more_classes  More CSS classes for the element.
+	 * @return string Empty in the admin area, during AJAX, or when the company has no known widget.
+	 */
+	public function get_html( string $typed_company, array $more_classes = array() ): string {
 		$loader_html = '';
 
 		if ( is_admin() || wp_doing_ajax() ) {
 			return $loader_html;
 		}
 
-		$typed_company = is_array( $attributes ) && is_string( $attributes['company'] ?? null ) ? trim( $attributes['company'] ) : '';
-		$widget        = '' === $typed_company ? $this->get_site_widget() : $this->get_company_widget( normalise_company_domain( $typed_company ), FETCH_VISITOR );
+		$widget = '' === $typed_company ? $this->get_site_widget() : $this->get_company_widget( normalise_company_domain( $typed_company ), FETCH_VISITOR );
 
 		if ( '' !== $widget['uuid'] ) {
 			$loader_html = sprintf(
 				'<div class="%s">%s</div>',
-				esc_attr( implode( ' ', $this->get_container_classes() ) ),
+				esc_attr( implode( ' ', $this->get_container_classes( $more_classes ) ) ),
 				wp_get_script_tag(
 					array_filter(
 						array(
@@ -137,10 +150,11 @@ class Loader_Shortcode {
 	 * Get the CSS classes for the element around the loader.
 	 *
 	 * @since 2.0.0
+	 * @param array $more_classes Classes to add to the usual one.
 	 * @return string[]
 	 */
-	private function get_container_classes(): array {
-		$default_classes = array( LOADER_CONTAINER_CLASS );
+	private function get_container_classes( array $more_classes ): array {
+		$default_classes = array_merge( array_filter( $more_classes, 'is_string' ), array( LOADER_CONTAINER_CLASS ) );
 
 		/**
 		 * Filter the CSS classes of the element around the loader.

@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-31T12:05:40+00:00\n"
-"Project-Id-Version: Verify Trusted Reviews 1.5.15\n"
+"POT-Creation-Date: 2026-12-31T12:22:45+00:00\n"
+"Project-Id-Version: Verify Trusted Reviews 2.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/verifytrusted\n"
 "X-Domain: verifytrusted\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -486,6 +486,7 @@ msgstr ""
 #. translators: %s is a review site, such as Google
 #: includes/class-review-cards.php:278
 #, php-format
+msgctxt "%s is a review site, such as Google; not a date"
 msgid "Posted on %s"
 msgstr ""
 

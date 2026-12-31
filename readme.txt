@@ -4,7 +4,7 @@ Tags: reviews, testimonials, google reviews, ratings, trust
 Requires at least: 6.9
 Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 1.4.0
+Stable tag: 2.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -87,6 +87,19 @@ VerifyTrusted's [terms of service](https://www.verifytrusted.com/terms-and-condi
 
 == Changelog ==
 
+= 2.0.0 =
+The plugin has been rebuilt. Your settings and the `[verify_trusted_reviews]` shortcode carry on working.
+
+* Added: Review Cards, Review Totals and Trust Seal blocks, with a shortcode for each.
+* Added: your site keeps its own copy of your reviews, so visitors don't wait for them. You choose how often it refreshes.
+* Added: optional links to your reputation page and to each review site. They are off until you turn them on.
+* Added: abilities for AI agents, through the WordPress Abilities API.
+* Added: the `[verify_trusted_reviews]` shortcode takes an optional `company`.
+* Changed: needs WordPress 6.9 and PHP 8.3.
+* Changed: the settings page is now under Settings > VerifyTrusted.
+* Changed: deleting the plugin keeps its data, unless you tick the new setting to delete it.
+* Fixed: themes that call version 1's `vtrust_simple_widget_html()` work again. The function is deprecated.
+
 = 1.4.0 =
 * Added: front-end `[verify_trusted_reviews]` shortcode (loader mode), rebuilt for the new API.
 * Added: `verifytrusted_loader_src` filter to override the loader.js source URL.
@@ -105,6 +118,9 @@ VerifyTrusted's [terms of service](https://www.verifytrusted.com/terms-and-condi
 * Initial release: connect by domain and embed the reviews widget via shortcode.
 
 == Upgrade Notice ==
+
+= 2.0.0 =
+Rebuilt, with new blocks for your reviews. Needs WordPress 6.9 and PHP 8.3. Your settings and shortcode carry on working.
 
 = 1.4.0 =
 Rebuilt front-end shortcode and a fix for branch/per-location accounts. Recommended for all users.
