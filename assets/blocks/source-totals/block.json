@@ -16,6 +16,13 @@
 		"company": {
 			"type": "string"
 		},
+		"sources": {
+			"type": "array",
+			"items": {
+				"type": "string"
+			},
+			"default": []
+		},
 		"columns": {
 			"type": "integer",
 			"minimum": 1,

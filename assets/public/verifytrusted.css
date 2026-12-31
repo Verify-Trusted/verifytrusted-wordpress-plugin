@@ -311,10 +311,21 @@
 }
 
 /* Totals */
+.verifytrusted-totals .verifytrusted-list {
+	grid-auto-rows: 1fr;
+}
+
 .verifytrusted-source {
-	flex-direction: row;
+	--verifytrusted-shown-tint: color-mix(in srgb, currentcolor 8%, transparent);
+
+	justify-content: space-between;
+}
+
+.verifytrusted-source__main {
+	display: flex;
 	align-items: center;
 	gap: 16px;
+	margin-block: auto;
 }
 
 .verifytrusted-source .verifytrusted-logo {
@@ -331,6 +342,50 @@
 	flex-wrap: wrap;
 	align-items: center;
 	gap: 2px 8px;
+	line-height: 1.3;
+}
+
+.verifytrusted-source__name {
+	display: block;
+	font-size: 1.1em;
+	line-height: 1.2;
+}
+
+.verifytrusted-source__number {
+	margin-inline-end: 0.1em;
+	font-size: 1.75em;
+	line-height: 1.1;
+}
+
+/* Reaches the card's edges, through its padding. */
+.verifytrusted-source__more {
+	margin: 0 calc(-1 * var(--verifytrusted-card-padding, 20px)) calc(-1 * var(--verifytrusted-card-padding, 20px));
+	padding: 6px var(--verifytrusted-card-padding, 20px);
+	border-end-start-radius: max(0px, calc(var(--verifytrusted-card-radius, 12px) - var(--verifytrusted-card-border-width, 1px)));
+	border-end-end-radius: max(0px, calc(var(--verifytrusted-card-radius, 12px) - var(--verifytrusted-card-border-width, 1px)));
+	background: var(--verifytrusted-shown-tint);
+	font-size: 0.9em;
+	font-weight: 700;
+	line-height: 1.4;
+}
+
+.verifytrusted-source .verifytrusted-source__more,
+.verifytrusted-source .verifytrusted-source__more:hover {
+	color: inherit;
+}
+
+.verifytrusted-source .verifytrusted-source__more:not(:hover, :focus-visible) {
+	text-decoration: none;
+}
+
+.verifytrusted-source--trustpilot {
+	--verifytrusted-shown-green: var(--verifytrusted-trustpilot-color, #00b67a);
+	--verifytrusted-shown-tint: color-mix(in srgb, var(--verifytrusted-shown-green) 18%, transparent);
+}
+
+/* The text color is mixed into the green, so that it can be read on light and dark cards. */
+.verifytrusted-source--trustpilot .verifytrusted-source__name {
+	color: color-mix(in srgb, var(--verifytrusted-shown-green) 60%, currentcolor);
 }
 
 /* Seal */

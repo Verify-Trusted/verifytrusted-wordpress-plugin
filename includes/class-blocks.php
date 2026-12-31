@@ -113,18 +113,20 @@ class Blocks {
 	}
 
 	/**
-	 * Answer the editor with a company's name and the sources whose reviews can be shown.
+	 * Answer the editor with a company's name, the sources whose reviews can be shown, and those whose totals can.
 	 *
 	 * @since 2.0.0
 	 * @param \WP_REST_Request $request The request.
-	 * @return array{name: string, sources: array<int,array{value: string, label: string}>}
+	 * @return array{name: string, sources: array<int,array{value: string, label: string}>, totals_sources: array<int,array{value: string, label: string}>}
 	 */
 	public function get_company_for_editor( \WP_REST_Request $request ): array {
-		$record = $this->get_record( array( 'company' => $request['company'] ), PART_SOURCES );
+		$record  = $this->get_record( array( 'company' => $request['company'] ), PART_SOURCES );
+		$sources = $record['parts'][ PART_SOURCES ]['data'] ?? array();
 
 		return array(
-			'name'    => $record['company']['name'] ?? '',
-			'sources' => $this->get_selectable_sources( $record['parts'][ PART_SOURCES ]['data'] ?? array() ),
+			'name'           => $record['company']['name'] ?? '',
+			'sources'        => $this->get_selectable_sources( $sources ),
+			'totals_sources' => Plugin::instance()->get_source_totals()->get_selectable_sources( $sources ),
 		);
 	}
 
@@ -220,9 +222,18 @@ class Blocks {
 		$record        = $this->get_record( $attributes, PART_SOURCES );
 		$sources       = $record['parts'][ PART_SOURCES ]['data'] ?? null;
 		$shown_sources = $source_totals->get_shown_sources( $sources ?? array() );
-		$content_html  = array() === $shown_sources ? '' : $source_totals->render( $shown_sources, $attributes );
+		$chosen        = $source_totals->get_chosen_sources( $shown_sources, $attributes['sources'] );
+		$content_html  = array() === $chosen ? '' : $source_totals->render( $chosen, $attributes );
 
-		return $this->wrap( $content_html, $record, $attributes, is_array( $sources ) ? __( 'There are no reviews to count yet.', 'verifytrusted' ) : '', 'verifytrusted-totals', $source_totals->get_style( $attributes ) );
+		if ( ! is_array( $sources ) ) {
+			$empty_text = '';
+		} elseif ( array() === $shown_sources ) {
+			$empty_text = __( 'There are no reviews to count yet.', 'verifytrusted' );
+		} else {
+			$empty_text = __( 'The review sites you chose have no reviews to count. Choose others in the block’s settings.', 'verifytrusted' );
+		}
+
+		return $this->wrap( $content_html, $record, $attributes, $empty_text, 'verifytrusted-totals', $source_totals->get_style( $attributes ) );
 	}
 
 	/**

@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-31T12:22:46+00:00\n"
+"PO-Revision-Date: 2026-12-31T13:23:31+00:00\n"
 "POT-Creation-Date: 2026-12-31T12:03:30+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Project-Id-Version: Verify Trusted Reviews 1.5.15\n"
@@ -62,367 +62,371 @@ msgstr "Build a VerifyTrusted block"
 msgid "Checks the options for a block and returns its markup to put in a page, the matching shortcode, and a preview of the HTML. It doesn’t change any content. Read the warnings before using the markup, and pass the recommendations on to the site owner."
 msgstr "Checks the options for a block and returns its markup to put in a page, the matching shortcode, and a preview of the HTML. It doesn’t change any content. Read the warnings before using the markup, and pass the recommendations on to the site owner."
 
-#: includes/class-blocks.php:208
+#: includes/class-blocks.php:210
 msgid "There are no reviews to show yet."
 msgstr "There are no reviews to show yet."
 
-#: includes/class-blocks.php:225
+#: includes/class-blocks.php:231
 msgid "There are no reviews to count yet."
 msgstr "There are no reviews to count yet."
 
-#: includes/class-blocks.php:240
+#: includes/class-blocks.php:233
+msgid "The review sites you chose have no reviews to count. Choose others in the block’s settings."
+msgstr "The review sites you chose have no reviews to count. Choose others in the block’s settings."
+
+#: includes/class-blocks.php:251
 msgid "This company has no trust seal yet."
 msgstr "This company has no trust seal yet."
 
 #. translators: %s is what the user typed
-#: includes/class-blocks.php:338
+#: includes/class-blocks.php:349
 #, php-format
 msgid "“%s” isn’t a website address. Type one like example.com in the block’s settings."
 msgstr "“%s” isn’t a website address. Type one like example.com in the block’s settings."
 
 #. translators: %s is a company's domain, such as example.com
-#: includes/class-blocks.php:344
+#: includes/class-blocks.php:355
 #, php-format
 msgid "VerifyTrusted has no company at %s. If yours is under another address, type it in the block’s settings."
 msgstr "VerifyTrusted has no company at %s. If yours is under another address, type it in the block’s settings."
 
-#: includes/class-blocks.php:350
+#: includes/class-blocks.php:361
 msgid "VerifyTrusted couldn’t be reached just now. Try again in a minute. Visitors don’t see this message."
 msgstr "VerifyTrusted couldn’t be reached just now. Try again in a minute. Visitors don’t see this message."
 
-#: includes/class-blocks.php:364
+#: includes/class-blocks.php:375
 msgctxt "settings heading; whose reviews to show"
 msgid "Company"
 msgstr "Company"
 
-#: includes/class-blocks.php:365
+#: includes/class-blocks.php:376
 msgid "Company website"
 msgstr "Company website"
 
 #. translators: {company} is replaced by a domain, such as example.com. Keep it as it is.
-#: includes/class-blocks.php:367
+#: includes/class-blocks.php:378
 msgid "Leave empty to use {company}."
 msgstr "Leave empty to use {company}."
 
-#: includes/class-blocks.php:368
+#: includes/class-blocks.php:379
 msgid "Type your company’s website, such as example.com."
 msgstr "Type your company’s website, such as example.com."
 
 #. translators: {name} is replaced by a company's name. Keep it as it is.
-#: includes/class-blocks.php:370
+#: includes/class-blocks.php:381
 msgid "Showing reviews for {name}."
 msgstr "Showing reviews for {name}."
 
-#: includes/class-blocks.php:371
+#: includes/class-blocks.php:382
 msgctxt "settings heading; which reviews to show"
 msgid "Reviews"
 msgstr "Reviews"
 
-#: includes/class-blocks.php:372
+#: includes/class-blocks.php:383
 msgctxt "how the review cards are arranged"
 msgid "Layout"
 msgstr "Layout"
 
-#: includes/class-blocks.php:373
+#: includes/class-blocks.php:384
 msgctxt "layout; cards that slide sideways"
 msgid "Carousel"
 msgstr "Carousel"
 
-#: includes/class-blocks.php:374
+#: includes/class-blocks.php:385
 msgctxt "layout; cards in rows and columns"
 msgid "Grid"
 msgstr "Grid"
 
-#: includes/class-blocks.php:375
+#: includes/class-blocks.php:386
 msgctxt "layout; one card under another"
 msgid "List"
 msgstr "List"
 
-#: includes/class-blocks.php:376
+#: includes/class-blocks.php:387
 msgid "Set the number of reviews"
 msgstr "Set the number of reviews"
 
-#: includes/class-blocks.php:377
+#: includes/class-blocks.php:388
 msgid "When off, the number set in your VerifyTrusted account is used."
 msgstr "When off, the number set in your VerifyTrusted account is used."
 
-#: includes/class-blocks.php:378
+#: includes/class-blocks.php:389
 msgid "Number of reviews"
 msgstr "Number of reviews"
 
-#: includes/class-blocks.php:379
+#: includes/class-blocks.php:390
 msgctxt "the order reviews are shown in"
 msgid "Sort by"
 msgstr "Sort by"
 
-#: includes/class-blocks.php:380
+#: includes/class-blocks.php:391
 msgid "As set in VerifyTrusted"
 msgstr "As set in VerifyTrusted"
 
-#: includes/class-blocks.php:381
+#: includes/class-blocks.php:392
 msgid "Most relevant first"
 msgstr "Most relevant first"
 
-#: includes/class-blocks.php:382
+#: includes/class-blocks.php:393
 msgid "Newest first"
 msgstr "Newest first"
 
-#: includes/class-blocks.php:383
+#: includes/class-blocks.php:394
 msgid "Highest rated first"
 msgstr "Highest rated first"
 
-#: includes/class-blocks.php:384
+#: includes/class-blocks.php:395
 msgid "Lowest rated first"
 msgstr "Lowest rated first"
 
-#: includes/class-blocks.php:385
+#: includes/class-blocks.php:396
 msgid "Only show reviews from"
 msgstr "Only show reviews from"
 
-#: includes/class-blocks.php:386
+#: includes/class-blocks.php:397
 msgid "Tick none to show them all."
 msgstr "Tick none to show them all."
 
-#: includes/class-blocks.php:387
+#: includes/class-blocks.php:398
 msgctxt "settings heading; cards side by side"
 msgid "Columns"
 msgstr "Columns"
 
-#: includes/class-blocks.php:388
+#: includes/class-blocks.php:399
 msgctxt "number of columns on"
 msgid "Wide screens"
 msgstr "Wide screens"
 
-#: includes/class-blocks.php:389
+#: includes/class-blocks.php:400
 msgctxt "number of columns on"
 msgid "Tablets"
 msgstr "Tablets"
 
-#: includes/class-blocks.php:390
+#: includes/class-blocks.php:401
 msgctxt "number of columns on"
 msgid "Phones"
 msgstr "Phones"
 
-#: includes/class-blocks.php:391
+#: includes/class-blocks.php:402
 msgctxt "settings heading; parts of a review card"
 msgid "What to show"
 msgstr "What to show"
 
-#: includes/class-blocks.php:392
-msgid "Overall rating"
-msgstr "Overall rating"
-
-#: includes/class-blocks.php:393
-msgid "Show the overall rating"
-msgstr "Show the overall rating"
-
-#: includes/class-blocks.php:394
-msgctxt "left, center or right"
-msgid "Alignment"
-msgstr "Alignment"
-
-#: includes/class-blocks.php:395
-msgctxt "alignment"
-msgid "Left"
-msgstr "Left"
-
-#: includes/class-blocks.php:396
-msgctxt "alignment"
-msgid "Center"
-msgstr "Centre"
-
-#: includes/class-blocks.php:397
-msgctxt "alignment"
-msgid "Right"
-msgstr "Right"
-
-#: includes/class-blocks.php:398
-msgid "Text size"
-msgstr "Text size"
-
-#: includes/class-blocks.php:399
-msgctxt "how bold the text is"
-msgid "Text weight"
-msgstr "Text weight"
-
-#: includes/class-blocks.php:400
-msgctxt "text weight"
-msgid "Normal"
-msgstr "Normal"
-
-#: includes/class-blocks.php:401
-msgctxt "text weight"
-msgid "Bold"
-msgstr "Bold"
-
-#: includes/class-blocks.php:402
-msgid "Space below"
-msgstr "Space below"
-
 #: includes/class-blocks.php:403
-msgctxt "color setting; the text of the overall rating"
 msgid "Overall rating"
 msgstr "Overall rating"
 
 #: includes/class-blocks.php:404
+msgid "Show the overall rating"
+msgstr "Show the overall rating"
+
+#: includes/class-blocks.php:405
+msgctxt "left, center or right"
+msgid "Alignment"
+msgstr "Alignment"
+
+#: includes/class-blocks.php:406
+msgctxt "alignment"
+msgid "Left"
+msgstr "Left"
+
+#: includes/class-blocks.php:407
+msgctxt "alignment"
+msgid "Center"
+msgstr "Centre"
+
+#: includes/class-blocks.php:408
+msgctxt "alignment"
+msgid "Right"
+msgstr "Right"
+
+#: includes/class-blocks.php:409
+msgid "Text size"
+msgstr "Text size"
+
+#: includes/class-blocks.php:410
+msgctxt "how bold the text is"
+msgid "Text weight"
+msgstr "Text weight"
+
+#: includes/class-blocks.php:411
+msgctxt "text weight"
+msgid "Normal"
+msgstr "Normal"
+
+#: includes/class-blocks.php:412
+msgctxt "text weight"
+msgid "Bold"
+msgstr "Bold"
+
+#: includes/class-blocks.php:413
+msgid "Space below"
+msgstr "Space below"
+
+#: includes/class-blocks.php:414
+msgctxt "color setting; the text of the overall rating"
+msgid "Overall rating"
+msgstr "Overall rating"
+
+#: includes/class-blocks.php:415
 msgctxt "shown in bold before the reason to turn a setting on"
 msgid "Recommended."
 msgstr "Recommended."
 
-#: includes/class-blocks.php:405
+#: includes/class-blocks.php:416
 msgid "Link to your reputation page"
 msgstr "Link to your reputation page"
 
-#: includes/class-blocks.php:406
+#: includes/class-blocks.php:417
 msgid "It helps search engines find your reputation page, and lets visitors read all of your reviews."
 msgstr "It helps search engines find your reputation page, and lets visitors read all of your reviews."
 
-#: includes/class-blocks.php:407
+#: includes/class-blocks.php:418
 msgid "Link text"
 msgstr "Link text"
 
-#: includes/class-blocks.php:409
+#: includes/class-blocks.php:420
 msgid "Reviewer’s picture or initials"
 msgstr "Reviewer’s picture or initials"
 
-#: includes/class-blocks.php:410
+#: includes/class-blocks.php:421
 msgid "Use photos"
 msgstr "Use photos"
 
-#: includes/class-blocks.php:411
+#: includes/class-blocks.php:422
 msgid "Photos load from the review site, such as Google. When off, only initials are shown."
 msgstr "Photos load from the review site, such as Google. When off, only initials are shown."
 
-#: includes/class-blocks.php:412
-#: includes/class-blocks.php:431
+#: includes/class-blocks.php:423
+#: includes/class-blocks.php:442
 msgctxt "when a review was written"
 msgid "Date"
 msgstr "Date"
 
-#: includes/class-blocks.php:413
+#: includes/class-blocks.php:424
 msgid "Review site"
 msgstr "Review site"
 
-#: includes/class-blocks.php:414
+#: includes/class-blocks.php:425
 msgid "Lines of text before “Read more”"
 msgstr "Lines of text before “Read more”"
 
-#: includes/class-blocks.php:415
+#: includes/class-blocks.php:426
 msgid "Use 0 to show every review in full."
 msgstr "Use 0 to show every review in full."
 
-#: includes/class-blocks.php:416
+#: includes/class-blocks.php:427
 msgid "Link to each review site"
 msgstr "Link to each review site"
 
-#: includes/class-blocks.php:417
+#: includes/class-blocks.php:428
 msgid "Visitors can read the reviews where they were written."
 msgstr "Visitors can read the reviews where they were written."
 
-#: includes/class-blocks.php:418
+#: includes/class-blocks.php:429
 msgctxt "settings heading; the look of review cards"
 msgid "Cards"
 msgstr "Cards"
 
-#: includes/class-blocks.php:419
+#: includes/class-blocks.php:430
 msgid "Shadow"
 msgstr "Shadow"
 
-#: includes/class-blocks.php:420
+#: includes/class-blocks.php:431
 msgid "Space inside cards"
 msgstr "Space inside cards"
 
-#: includes/class-blocks.php:421
+#: includes/class-blocks.php:432
 msgid "Space between cards"
 msgstr "Space between cards"
 
-#: includes/class-blocks.php:422
+#: includes/class-blocks.php:433
 msgid "Rounded corners"
 msgstr "Rounded corners"
 
-#: includes/class-blocks.php:423
+#: includes/class-blocks.php:434
 msgid "Border width"
 msgstr "Border width"
 
-#: includes/class-blocks.php:424
+#: includes/class-blocks.php:435
 msgctxt "settings heading; text and picture sizes"
 msgid "Sizes"
 msgstr "Sizes"
 
-#: includes/class-blocks.php:425
+#: includes/class-blocks.php:436
 msgid "Reviewer’s picture"
 msgstr "Reviewer’s picture"
 
-#: includes/class-blocks.php:426
+#: includes/class-blocks.php:437
 msgid "Picture shape"
 msgstr "Picture shape"
 
-#: includes/class-blocks.php:427
+#: includes/class-blocks.php:438
 msgctxt "picture shape"
 msgid "Circle"
 msgstr "Circle"
 
-#: includes/class-blocks.php:428
+#: includes/class-blocks.php:439
 msgctxt "picture shape"
 msgid "Rounded square"
 msgstr "Rounded square"
 
-#: includes/class-blocks.php:429
+#: includes/class-blocks.php:440
 msgctxt "picture shape"
 msgid "Square"
 msgstr "Square"
 
-#: includes/class-blocks.php:430
+#: includes/class-blocks.php:441
 msgid "Reviewer’s name"
 msgstr "Reviewer’s name"
 
-#: includes/class-blocks.php:432
+#: includes/class-blocks.php:443
 msgid "Review text"
 msgstr "Review text"
 
-#: includes/class-blocks.php:433
+#: includes/class-blocks.php:444
 msgid "Review site’s logo"
 msgstr "Review site’s logo"
 
-#: includes/class-blocks.php:434
+#: includes/class-blocks.php:445
 msgid "Card colors"
 msgstr "Card colours"
 
-#: includes/class-blocks.php:435
+#: includes/class-blocks.php:446
 msgctxt "color setting; behind a review card"
 msgid "Background"
 msgstr "Background"
 
-#: includes/class-blocks.php:436
+#: includes/class-blocks.php:447
 msgctxt "color setting"
 msgid "Border"
 msgstr "Border"
 
-#: includes/class-blocks.php:437
+#: includes/class-blocks.php:448
 msgctxt "color setting; rating stars"
 msgid "Stars"
 msgstr "Stars"
 
-#: includes/class-blocks.php:438
+#: includes/class-blocks.php:449
 msgctxt "color setting; the reviewer recommends the company"
 msgid "Recommends"
 msgstr "Recommends"
 
-#: includes/class-blocks.php:439
+#: includes/class-blocks.php:450
 msgctxt "color setting; the reviewer does not recommend the company"
 msgid "Doesn’t recommend"
 msgstr "Doesn’t recommend"
 
-#: includes/class-blocks.php:440
+#: includes/class-blocks.php:451
 msgctxt "settings heading; the trust seal image"
 msgid "Seal"
 msgstr "Seal"
 
-#: includes/class-blocks.php:441
+#: includes/class-blocks.php:452
 msgid "Width"
 msgstr "Width"
 
-#: includes/class-blocks.php:442
+#: includes/class-blocks.php:453
 msgid "The seal tells visitors to click it, but it isn’t a link yet. Turn on the link above."
 msgstr "The seal tells visitors to click it, but it isn’t a link yet. Turn on the link above."
 
@@ -462,6 +466,7 @@ msgstr "View reputation page"
 
 #. translators: %s is a number of reviews
 #: includes/class-review-cards.php:139
+#: includes/class-source-totals.php:135
 #, php-format
 msgid "%s review"
 msgid_plural "%s reviews"
@@ -516,12 +521,22 @@ msgid "Settings"
 msgstr "Settings"
 
 #. translators: 1: number of reviews, 2: review site, such as Google
-#: includes/class-source-totals.php:91
+#: includes/class-source-totals.php:138
 #, php-format
 msgid "%1$s review on %2$s"
 msgid_plural "%1$s reviews on %2$s"
 msgstr[0] "%1$s review on %2$s"
 msgstr[1] "%1$s reviews on %2$s"
+
+#: includes/class-source-totals.php:142
+msgid "See reviews & live score"
+msgstr "See reviews & live score"
+
+#. translators: %s is a review site, such as Google
+#: includes/class-source-totals.php:145
+#, php-format
+msgid "See reviews on %s"
+msgstr "See reviews on %s"
 
 #: includes/class-trust-seal.php:41
 msgid "VerifyTrusted trust seal"

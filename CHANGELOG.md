@@ -4,6 +4,20 @@ All notable changes to the Verify Trusted Reviews plugin are documented here.
 
 ---
 
+## [Unreleased]
+
+### Added
+
+- **Choose which review sites Review Totals shows.** Tick them in the block's settings, or use `sources` in the `[verifytrusted_totals]` shortcode. With none chosen, all of them show, as before.
+- For AI agents, `verifytrusted/get-company` gives each review site a `totals_value` to use in that option.
+
+### Changed
+
+- **The cards in Review Totals have a clearer design:** a large number of reviews and, when links are on, a link along the bottom of each card. All the cards are the same height.
+- **Trustpilot's card** shows its name in green instead of its logo.
+
+---
+
 ## [2.0.0] - 2026-12-31
 
 The plugin has been rebuilt. Your settings and the `[verify_trusted_reviews]` shortcode carry on working. Versions 1.5.x were development versions and weren't published on WordPress.org.

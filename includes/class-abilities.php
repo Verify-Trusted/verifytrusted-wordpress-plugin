@@ -30,7 +30,7 @@ class Abilities {
 		'layout'                => 'How the cards are arranged.',
 		'count'                 => 'How many reviews to show. Leave out to use the number set in VerifyTrusted.',
 		'sort'                  => 'Order of the reviews. Leave out to use the order set in VerifyTrusted.',
-		'sources'               => 'Only show reviews from these review sites. Use the sources_value of a source from verifytrusted/get-company. Leave out for all.',
+		'sources'               => 'Only show these review sites. Take the values from the sources verifytrusted/get-company returns: sources_value for verifytrusted/reviews, totals_value for verifytrusted/source-totals. Leave out for all.',
 		'columns'               => 'Cards side by side when the block is wide. Depends on the width of the block, not the screen.',
 		'columns_tablet'        => 'Cards side by side at tablet width.',
 		'columns_mobile'        => 'Cards side by side at phone width.',
@@ -482,8 +482,18 @@ class Abilities {
 
 		if ( array() !== ( $attributes['sources'] ?? array() ) ) {
 			$sources       = $store->get( $domain, PART_SOURCES, FETCH_EDITOR )['parts'][ PART_SOURCES ]['data'] ?? null;
-			$known_sources = array_column( $blocks->get_selectable_sources( $sources ?? array() ), 'value' );
-			$odd_sources   = is_null( $sources ) ? array() : array_diff( $attributes['sources'], $known_sources );
+			$source_totals = Plugin::instance()->get_source_totals();
+
+			if ( BLOCK_SOURCE_TOTALS === $block_name ) {
+				$shown_sources = $source_totals->get_shown_sources( $sources ?? array() );
+				$known_sources = array_column( $source_totals->get_selectable_sources( $sources ?? array() ), 'value' );
+				$odd_sources   = array_filter( $attributes['sources'], fn( string $slug ): bool => array() === $source_totals->get_chosen_sources( $shown_sources, array( $slug ) ) );
+			} else {
+				$known_sources = array_column( $blocks->get_selectable_sources( $sources ?? array() ), 'value' );
+				$odd_sources   = array_diff( $attributes['sources'], $known_sources );
+			}
+
+			$odd_sources = is_null( $sources ) ? array() : $odd_sources;
 
 			if ( array() !== $odd_sources ) {
 				$warnings[] = sprintf( 'This company has no reviews to show from: %1$s. It has: %2$s.', implode( ', ', $odd_sources ), implode( ', ', $known_sources ) );
@@ -595,12 +605,14 @@ class Abilities {
 	 */
 	private function describe_sources( array $sources ): array {
 		$selectable_values = array_column( Plugin::instance()->get_blocks()->get_selectable_sources( $sources ), 'value' );
+		$source_totals     = Plugin::instance()->get_source_totals();
 		$descriptions      = array();
 
 		foreach ( $sources as $source ) {
 			$descriptions[] = array(
 				'name'           => $source['name'],
 				'sources_value'  => in_array( $source['reviews_slug'], $selectable_values, true ) ? $source['reviews_slug'] : '',
+				'totals_value'   => array() === $source_totals->get_shown_sources( array( $source ) ) ? '' : $source_totals->get_source_value( $source ),
 				'reviews_count'  => $source['reviews_count'],
 				'average_rating' => $source['can_show_score'] ? $source['average_rating'] : null,
 				'rating_model'   => $source['rating_model'],
@@ -650,6 +662,10 @@ class Abilities {
 							'sources_value'  => array(
 								'type'        => 'string',
 								'description' => 'Use this in the sources option of verifytrusted/reviews. Empty when this site\'s reviews can\'t be chosen.',
+							),
+							'totals_value'   => array(
+								'type'        => 'string',
+								'description' => 'Use this in the sources option of verifytrusted/source-totals. Empty when this site has no reviews to count.',
 							),
 							'reviews_count'  => array( 'type' => 'integer' ),
 							'average_rating' => array(

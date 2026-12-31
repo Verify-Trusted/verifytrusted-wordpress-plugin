@@ -43,15 +43,16 @@ The overall rating covers all of the company's reviews, even when `sources` limi
 ## Review Totals
 
 ```
-[verifytrusted_totals columns="4"]
+[verifytrusted_totals columns="2" sources="google,facebook"]
 ```
 
 | Option | Values | Default |
 |---|---|---|
+| `sources` | Review sites, such as `google,facebook,trustpilot` | All |
 | `columns`, `columns_tablet`, `columns_mobile` | Up to 6, 4 and 2 | 3, 2, 1 |
 | `show_links` | `true`, `false`: link to your page on each review site. Recommended, so visitors can read the reviews where they were written | `false` |
 
-- **Some sites show only a count.** Trustpilot, for example, doesn't allow its score or stars to be shown
+- **Some sites show only a count.** Trustpilot, for example, doesn't allow its score or stars to be shown. Its card shows its name in green instead of a logo
 - **Facebook shows a thumb**, because its reviews recommend a company or don't, instead of giving stars
 - **The totals may not add up** to your overall number of reviews, which can include sites that aren't listed
 

@@ -8,7 +8,7 @@
 
 	const { createElement, Fragment, useEffect, useState } = element;
 	const { InspectorControls, PanelColorSettings, useBlockProps } = blockEditor;
-	const { CheckboxControl, Disabled, Notice, PanelBody, RangeControl, SelectControl, TextControl, ToggleControl } = components;
+	const { BaseControl, CheckboxControl, Disabled, Notice, PanelBody, RangeControl, SelectControl, TextControl, ToggleControl } = components;
 	const { companyPath, siteCompany, text } = window.verifyTrustedBlocks;
 
 	/** A setting that takes its default again when it's cleared. */
@@ -153,26 +153,30 @@
 		);
 
 	/** Tick boxes for the review sites; a site chosen earlier stays listed so that it can be unticked. */
-	function getSourceBoxes( { attributes, setAttributes }, company ) {
-		const offered = company?.sources ?? [];
+	function getSourceBoxes( { attributes, setAttributes }, offered = [] ) {
 		const chosenBefore = attributes.sources.filter( ( slug ) => ! offered.some( ( { value } ) => value === slug ) ).map( ( slug ) => ( { value: slug, label: slug } ) );
 		const choices = [ ...offered, ...chosenBefore ];
 
 		return choices.length < 2 && ! attributes.sources.length
 			? null
 			: createElement(
-				'fieldset',
-				{ key: 'sources' },
-				createElement( 'legend', null, text.sources ),
-				createElement( 'p', { className: 'components-base-control__help' }, text.sourcesHelp ),
-				...choices.map( ( { value, label } ) =>
-					createElement( CheckboxControl, {
-						key: value,
-						label,
-						checked: attributes.sources.includes( value ),
-						onChange: ( isTicked ) => setAttributes( { sources: isTicked ? [ ...attributes.sources, value ] : attributes.sources.filter( ( slug ) => slug !== value ) } ),
-						__nextHasNoMarginBottom: true,
-					} )
+				// WordPress puts space between its own controls, so this gets the same as the rest.
+				BaseControl,
+				{ key: 'sources', __nextHasNoMarginBottom: true },
+				createElement(
+					'fieldset',
+					null,
+					createElement( 'legend', { style: { padding: 0 } }, text.sources ),
+					createElement( 'p', { className: 'components-base-control__help' }, text.sourcesHelp ),
+					...choices.map( ( { value, label } ) =>
+						createElement( CheckboxControl, {
+							key: value,
+							label,
+							checked: attributes.sources.includes( value ),
+							onChange: ( isTicked ) => setAttributes( { sources: isTicked ? [ ...attributes.sources, value ] : attributes.sources.filter( ( slug ) => slug !== value ) } ),
+							__nextHasNoMarginBottom: true,
+						} )
+					)
 				)
 			);
 	}
@@ -231,7 +235,7 @@
 					[ 'highest', text.sortHighest ],
 					[ 'lowest', text.sortLowest ],
 				] ),
-				getSourceBoxes( props, company )
+				getSourceBoxes( props, company?.sources )
 			),
 			attributes.layout !== 'list' && columnsPanel( props ),
 			getSummaryPanel( props ),
@@ -265,9 +269,15 @@
 		];
 	};
 
-	const getTotalsPanels = ( props ) => [
+	const getTotalsPanels = ( props, company ) => [
 		columnsPanel( props ),
-		panel( text.showPanel, true, toggle( props, 'show_links', text.showLinks, recommend( text.showLinksHelp ) ), range( props, 'logo_size', text.logoSize, 16, 160, 40 ) ),
+		panel(
+			text.showPanel,
+			true,
+			getSourceBoxes( props, company?.totals_sources ),
+			toggle( props, 'show_links', text.showLinks, recommend( text.showLinksHelp ) ),
+			range( props, 'logo_size', text.logoSize, 16, 160, 40 )
+		),
 		cardPanel( props ),
 		colors( props, [
 			[ 'card_background', text.cardBackground ],

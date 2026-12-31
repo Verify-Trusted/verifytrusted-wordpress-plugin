@@ -134,7 +134,12 @@ const REVIEW_SORTS = array( 'relevant', 'newest', 'highest', 'lowest' );
 
 const RATING_MODEL_STARS          = 'stars';
 const RATING_MODEL_RECOMMENDATION = 'recommendation';
-const RECOMMENDED_RATING_MIN      = 3;
+
+/**
+ * The review site whose card shows its name in green instead of a logo while it withholds its score and stars.
+ */
+const SOURCE_SLUG_TRUSTPILOT = 'trustpilot';
+const RECOMMENDED_RATING_MIN = 3;
 
 /**
  * WP-Cron events.
