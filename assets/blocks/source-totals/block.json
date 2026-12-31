@@ -36,7 +36,7 @@
 		},
 		"show_links": {
 			"type": "boolean",
-			"default": true
+			"default": false
 		},
 		"star_color": {
 			"type": "string"

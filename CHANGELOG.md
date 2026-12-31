@@ -11,16 +11,18 @@ The plugin is being rebuilt, for release as 2.0.0. Versions 1.5.x are developmen
 ### Added
 
 - **Review Cards, Review Totals and Trust Seal blocks.** They use your site's address to find your company, or you can type another one.
-- Shortcodes for the same three: `[verify_trusted_cards]`, `[verify_trusted_totals]` and `[verify_trusted_seal]`.
+- Shortcodes for the same three: `[verifytrusted_cards]`, `[verifytrusted_totals]` and `[verifytrusted_seal]`.
+- **AI agents can add the blocks.** Three abilities for the WordPress Abilities API look up a company, list the blocks' options, and build a block's markup. They don't change any content. The `verifytrusted_abilities_enabled` filter turns them off.
 - `[verify_trusted_reviews]` takes an optional `company`.
 - Support for companies held on more than one VerifyTrusted server.
 - The settings page lists the companies your site has stored, with a button to refresh them, and says when VerifyTrusted can't be reached.
+- Optional links to your reputation page, from the overall rating and the trust seal, and to your page on each review site. They are off until you turn them on. We recommend turning them on: links to your reputation page help search engines find it.
 - A setting for how often reviews are refreshed.
 - A Settings link on the Plugins screen.
 
 ### Changed
 
-- **Requires WordPress 6.9 and PHP 8.2.** Version 1.4.0 required WordPress 6.0 and PHP 8.1.
+- **Requires WordPress 6.9 and PHP 8.3.** Version 1.4.0 required WordPress 6.0 and PHP 8.1.
 - The settings page is now under Settings > VerifyTrusted. The old address redirects to it.
 - Deleting the plugin keeps its data, unless the new setting to delete it is ticked. Version 1.4.0 always deleted it.
 

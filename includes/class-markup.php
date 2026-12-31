@@ -70,20 +70,14 @@ class Markup {
 	}
 
 	/**
-	 * Write a rating with up to two decimal places, as the site's language does.
+	 * Write a rating with one decimal place, as VerifyTrusted's own pages do, in the site's number format.
 	 *
 	 * @since 2.0.0
 	 * @param float $rating Rating from 0 to 5.
 	 * @return string
 	 */
 	public function format_rating( float $rating ): string {
-		$decimals = 1;
-
-		if ( abs( round( $rating, 1 ) - round( $rating, 2 ) ) > 0.001 ) {
-			$decimals = 2;
-		}
-
-		return number_format_i18n( $rating, $decimals );
+		return number_format_i18n( $rating, 1 );
 	}
 
 	/**
@@ -135,6 +129,17 @@ class Markup {
 			'recommended-color'     => 'recommended_color',
 			'not-recommended-color' => 'not_recommended_color',
 		);
+	}
+
+	/**
+	 * Check whether a value is a colour the blocks accept.
+	 *
+	 * @since 2.0.0
+	 * @param mixed $value Value to check.
+	 * @return bool
+	 */
+	public function is_color( mixed $value ): bool {
+		return '' !== $this->read_color( $value );
 	}
 
 	/**

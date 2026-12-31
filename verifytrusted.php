@@ -3,9 +3,9 @@
  * Plugin Name:       Verify Trusted Reviews
  * Plugin URI:        https://www.verifytrusted.com/
  * Description:       Display aggregated reviews from Verify Trusted on your site.
- * Version: 1.5.3
+ * Version: 1.5.11
  * Requires at least: 6.9
- * Requires PHP:      8.2
+ * Requires PHP:      8.3
  * Author:            Verify Trusted
  * License:           GPLv2 or later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
@@ -18,7 +18,7 @@
 // Exit if accessed directly.
 defined( 'ABSPATH' ) || die();
 
-define( 'VTRUST_VERSION', '1.5.3' );
+define( 'VTRUST_VERSION', '1.5.11' );
 define( 'VTRUST_FILE', __FILE__ );
 define( 'VTRUST_PATH', plugin_dir_path( __FILE__ ) );
 define( 'VTRUST_URL', plugin_dir_url( __FILE__ ) );
@@ -27,6 +27,7 @@ define( 'VTRUST_BASENAME', plugin_basename( __FILE__ ) );
 require_once VTRUST_PATH . 'constants.php';
 require_once VTRUST_PATH . 'functions-private.php';
 
+require_once VTRUST_PATH . 'includes/class-abilities.php';
 require_once VTRUST_PATH . 'includes/class-api-answer.php';
 require_once VTRUST_PATH . 'includes/class-api-client.php';
 require_once VTRUST_PATH . 'includes/class-blocks.php';

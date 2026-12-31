@@ -122,6 +122,14 @@ class Plugin {
 	private ?Trust_Seal $trust_seal = null;
 
 	/**
+	 * Abilities for AI agents; created on first use.
+	 *
+	 * @since 2.0.0
+	 * @var ?Abilities
+	 */
+	private ?Abilities $abilities = null;
+
+	/**
 	 * Get the single instance.
 	 *
 	 * @since 2.0.0
@@ -304,6 +312,20 @@ class Plugin {
 	}
 
 	/**
+	 * Get the Abilities instance.
+	 *
+	 * @since 2.0.0
+	 * @return Abilities
+	 */
+	public function get_abilities(): Abilities {
+		if ( is_null( $this->abilities ) ) {
+			$this->abilities = new Abilities();
+		}
+
+		return $this->abilities;
+	}
+
+	/**
 	 * Attach every hook.
 	 *
 	 * @since 2.0.0
@@ -337,6 +359,10 @@ class Plugin {
 		// Block editor.
 		add_action( 'enqueue_block_editor_assets', array( $this->get_blocks(), 'add_editor_data' ) );
 		add_action( 'rest_api_init', array( $this->get_blocks(), 'register_rest_route' ) );
+
+		// Abilities API.
+		add_action( 'wp_abilities_api_categories_init', array( $this->get_abilities(), 'register_category' ) );
+		add_action( 'wp_abilities_api_init', array( $this->get_abilities(), 'register_abilities' ) );
 	}
 
 	/**

@@ -165,15 +165,28 @@ const LOADER_SCRIPT_PATH     = '/loader.js';
 const LOADER_CONTAINER_CLASS = 'verify-trusted-widget';
 
 /**
+ * Abilities API. The names are public contracts; see docs/developers/abilities.md.
+ */
+const ABILITY_CATEGORY          = 'verifytrusted';
+const ABILITY_GET_COMPANY       = 'verifytrusted/get-company';
+const ABILITY_GET_BLOCK_OPTIONS = 'verifytrusted/get-block-options';
+const ABILITY_BUILD_BLOCK       = 'verifytrusted/build-block';
+
+/**
+ * On the message editors see when a block has nothing to show.
+ */
+const CLASS_PROBLEM = 'verifytrusted-problem';
+
+/**
  * Blocks, their shortcodes, and the assets they share.
  */
 const BLOCK_REVIEWS       = 'verifytrusted/reviews';
 const BLOCK_SOURCE_TOTALS = 'verifytrusted/source-totals';
 const BLOCK_TRUST_SEAL    = 'verifytrusted/trust-seal';
 
-const SHORTCODE_CARDS  = 'verify_trusted_cards';
-const SHORTCODE_TOTALS = 'verify_trusted_totals';
-const SHORTCODE_SEAL   = 'verify_trusted_seal';
+const SHORTCODE_CARDS  = 'verifytrusted_cards';
+const SHORTCODE_TOTALS = 'verifytrusted_totals';
+const SHORTCODE_SEAL   = 'verifytrusted_seal';
 
 const HANDLE_PUBLIC = 'verifytrusted';
 const HANDLE_VIEW   = 'verifytrusted-view';

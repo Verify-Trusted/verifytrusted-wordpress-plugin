@@ -2,9 +2,9 @@
 
 | Block | Shortcode | Shows |
 |---|---|---|
-| Review Cards | `[verify_trusted_cards]` | Your reviews |
-| Review Totals | `[verify_trusted_totals]` | How many reviews you have on each review site |
-| Trust Seal | `[verify_trusted_seal]` | Your VerifyTrusted badge |
+| Review Cards | `[verifytrusted_cards]` | Your reviews |
+| Review Totals | `[verifytrusted_totals]` | How many reviews you have on each review site |
+| Trust Seal | `[verifytrusted_seal]` | Your VerifyTrusted badge |
 | None | `[verify_trusted_reviews]` | VerifyTrusted's own widget, as in version 1 |
 
 Each shortcode takes the same options as its block. An option with a value it doesn't understand is ignored.
@@ -14,7 +14,7 @@ All of them take `company`: a website address, such as `example.com` or `example
 ## Review Cards
 
 ```
-[verify_trusted_cards layout="grid" count="6" columns="3" sort="newest"]
+[verifytrusted_cards layout="grid" count="6" columns="3" sort="newest"]
 ```
 
 With no options, it shows the same reviews in the same order as your VerifyTrusted widget.
@@ -27,7 +27,10 @@ With no options, it shows the same reviews in the same order as your VerifyTrust
 | `sources` | Review sites, such as `google,facebook` | All |
 | `columns`, `columns_tablet`, `columns_mobile` | Up to 6, 4 and 2 | 3, 2, 1 |
 | `show_summary` | `true`, `false`: your overall rating | `true` |
-| `link_summary` | `true`, `false`: link it to your VerifyTrusted page | `false` |
+| `show_reputation_link` | `true`, `false`: add a link to your reputation page beside the overall rating. Recommended, as it helps search engines find that page | `false` |
+| `reputation_link_text` | The text of that link | View reputation page |
+| `summary_align` | `left`, `center`, `right`: where the overall rating sits | Where your language starts reading |
+| `summary_weight` | `normal`, `bold`: the text of the overall rating | `normal` |
 | `show_avatar` | `true`, `false`: the reviewer's picture or initials | `true` |
 | `show_photos` | `true`, `false`: when `false`, initials only | `true` |
 | `show_date`, `show_source` | `true`, `false` | `true` |
@@ -40,13 +43,13 @@ The overall rating covers all of the company's reviews, even when `sources` limi
 ## Review Totals
 
 ```
-[verify_trusted_totals columns="4"]
+[verifytrusted_totals columns="4"]
 ```
 
 | Option | Values | Default |
 |---|---|---|
 | `columns`, `columns_tablet`, `columns_mobile` | Up to 6, 4 and 2 | 3, 2, 1 |
-| `show_links` | `true`, `false`: link to your page on each review site | `true` |
+| `show_links` | `true`, `false`: link to your page on each review site. Recommended, so visitors can read the reviews where they were written | `false` |
 
 - **Some sites show only a count.** Trustpilot, for example, doesn't allow its score or stars to be shown
 - **Facebook shows a thumb**, because its reviews recommend a company or don't, instead of giving stars
@@ -55,11 +58,12 @@ The overall rating covers all of the company's reviews, even when `sources` limi
 ## Trust Seal
 
 ```
-[verify_trusted_seal width="160"]
+[verifytrusted_seal width="160"]
 ```
 
 | Option | Values | Default |
 |---|---|---|
+| `show_reputation_link` | `true`, `false`: link the seal to your reputation page. Recommended, as the seal tells visitors to click it, and the link helps search engines find that page | `false` |
 | `width` | 60 to 800 pixels | 200 |
 
 Colours and sizes are in [Styling](styling.md).

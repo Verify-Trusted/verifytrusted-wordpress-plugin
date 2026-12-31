@@ -8,7 +8,7 @@
 
 	const { createElement, Fragment, useEffect, useState } = element;
 	const { InspectorControls, PanelColorSettings, useBlockProps } = blockEditor;
-	const { CheckboxControl, Disabled, PanelBody, RangeControl, SelectControl, TextControl, ToggleControl } = components;
+	const { CheckboxControl, Disabled, Notice, PanelBody, RangeControl, SelectControl, TextControl, ToggleControl } = components;
 	const { companyPath, siteCompany, text } = window.verifyTrustedBlocks;
 
 	/** A setting that takes its default again when it's cleared. */
@@ -37,11 +37,14 @@
 			__nextHasNoMarginBottom: true,
 		} );
 
-	const select = ( { attributes, setAttributes }, name, label, options ) =>
+	/** Help text for a setting we recommend turning on. */
+	const recommend = ( reason ) => createElement( Fragment, null, createElement( 'strong', null, text.recommended ), ' ', reason );
+
+	const select = ( { attributes, setAttributes }, name, label, options, fallback = '' ) =>
 		createElement( SelectControl, {
 			key: name,
 			label,
-			value: attributes[ name ] ?? '',
+			value: attributes[ name ] ?? fallback,
 			options: options.map( ( [ value, optionLabel ] ) => ( { value, label: optionLabel } ) ),
 			onChange: ( value ) => setAttributes( { [ name ]: value || undefined } ),
 			__next40pxDefaultSize: true,
@@ -174,6 +177,36 @@
 			);
 	}
 
+	/** The overall rating above the cards: whether it shows, its link and its look. */
+	const getSummaryPanel = ( props ) => {
+		const { attributes, setAttributes } = props;
+		const startSide = document.documentElement.dir === 'rtl' ? 'right' : 'left';
+
+		return panel(
+			text.summaryPanel,
+			true,
+			toggle( props, 'show_summary', text.showSummary ),
+			...( attributes.show_summary
+				? [
+					toggle( props, 'show_reputation_link', text.showReputationLink, recommend( text.showReputationLinkHelp ) ),
+					attributes.show_reputation_link && createElement( TextControl, {
+						key: 'reputation_link_text',
+						label: text.reputationLinkText,
+						placeholder: text.reputationLinkDefault,
+						value: attributes.reputation_link_text ?? '',
+						onChange: ( value ) => setAttributes( { reputation_link_text: value || undefined } ),
+						__next40pxDefaultSize: true,
+						__nextHasNoMarginBottom: true,
+					} ),
+					select( props, 'summary_align', text.summaryAlign, [ [ 'left', text.alignLeft ], [ 'center', text.alignCenter ], [ 'right', text.alignRight ] ], startSide ),
+					range( props, 'summary_size', text.summarySize, 8, 60, 16 ),
+					select( props, 'summary_weight', text.summaryWeight, [ [ 'normal', text.weightNormal ], [ 'bold', text.weightBold ] ] ),
+					range( props, 'summary_spacing', text.summarySpacing, 0, 100, 16 ),
+				]
+				: [] )
+		);
+	};
+
 	const getReviewPanels = ( props, company ) => {
 		const { attributes, setAttributes } = props;
 
@@ -201,11 +234,10 @@
 				getSourceBoxes( props, company )
 			),
 			attributes.layout !== 'list' && columnsPanel( props ),
+			getSummaryPanel( props ),
 			panel(
 				text.showPanel,
 				false,
-				toggle( props, 'show_summary', text.showSummary ),
-				attributes.show_summary && toggle( props, 'link_summary', text.linkSummary ),
 				toggle( props, 'show_avatar', text.showAvatar ),
 				attributes.show_avatar && toggle( props, 'show_photos', text.showPhotos, text.showPhotosHelp ),
 				toggle( props, 'show_date', text.showDate ),
@@ -225,6 +257,7 @@
 			colors( props, [
 				[ 'card_background', text.cardBackground ],
 				[ 'card_border_color', text.cardBorderColor ],
+				[ 'summary_color', text.summaryColor ],
 				[ 'star_color', text.starColor ],
 				[ 'recommended_color', text.recommendedColor ],
 				[ 'not_recommended_color', text.notRecommendedColor ],
@@ -234,7 +267,7 @@
 
 	const getTotalsPanels = ( props ) => [
 		columnsPanel( props ),
-		panel( text.showPanel, false, toggle( props, 'show_links', text.showLinks ), range( props, 'logo_size', text.logoSize, 16, 160, 40 ) ),
+		panel( text.showPanel, true, toggle( props, 'show_links', text.showLinks, recommend( text.showLinksHelp ) ), range( props, 'logo_size', text.logoSize, 16, 160, 40 ) ),
 		cardPanel( props ),
 		colors( props, [
 			[ 'card_background', text.cardBackground ],
@@ -244,7 +277,15 @@
 		] ),
 	];
 
-	const getSealPanels = ( props ) => [ panel( text.sealPanel, true, range( props, 'width', text.sealWidth, 60, 800, 200 ) ) ];
+	const getSealPanels = ( props ) => [
+		panel(
+			text.sealPanel,
+			true,
+			toggle( props, 'show_reputation_link', text.showReputationLink, recommend( text.showReputationLinkHelp ) ),
+			! props.attributes.show_reputation_link && createElement( Notice, { key: 'seal_notice', status: 'warning', isDismissible: false }, text.sealNotLinked ),
+			range( props, 'width', text.sealWidth, 60, 800, 200 )
+		),
+	];
 
 	Object.entries( {
 		'verifytrusted/reviews': getReviewPanels,

@@ -38,6 +38,7 @@ The plugin only believes "not found" when every node has answered. A company tha
 | `Company_Store` | Searches, stores and refreshes companies |
 | `Blocks` | Registers the blocks and shortcodes |
 | `Review_Cards`, `Source_Totals`, `Trust_Seal`, `Markup` | Print the HTML |
+| `Abilities` | [Abilities for AI agents](abilities.md) |
 | `Loader_Shortcode` | `[verify_trusted_reviews]` |
 
 There is no build step. The block editor script is plain JavaScript.

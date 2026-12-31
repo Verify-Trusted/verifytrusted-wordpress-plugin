@@ -17,7 +17,7 @@ blocks, shortcodes and settings page work, and it is not released yet. `docs/dev
 
 - **Namespace:** `Verify_Trusted` · **Text domain and slug:** `verifytrusted` · **Prefixes:**
   `verifytrusted_` (hooks and options), `VTRUST_` (constants)
-- **PHP / WordPress floor:** 8.2 / 6.9
+- **PHP / WordPress floor:** 8.3 / 6.9
 - **Versions:** development runs through 1.5.x, bumped as needed to bust asset caches. The first
   release to WordPress.org is 2.0.0, with no breaking changes for sites on 1.4.0
 

@@ -120,23 +120,35 @@ class Blocks {
 	 * @return array{name: string, sources: array<int,array{value: string, label: string}>}
 	 */
 	public function get_company_for_editor( \WP_REST_Request $request ): array {
-		$record  = $this->get_record( array( 'company' => $request['company'] ), PART_SOURCES );
-		$sources = array();
+		$record = $this->get_record( array( 'company' => $request['company'] ), PART_SOURCES );
 
-		foreach ( $record['parts'][ PART_SOURCES ]['data'] ?? array() as $source ) {
+		return array(
+			'name'    => $record['company']['name'] ?? '',
+			'sources' => $this->get_selectable_sources( $record['parts'][ PART_SOURCES ]['data'] ?? array() ),
+		);
+	}
+
+	/**
+	 * Get the sources whose reviews can be chosen, as values for the reviews block's 'sources'.
+	 *
+	 * @since 2.0.0
+	 * @param array<int,array<string,mixed>> $sources From Company_Reader::read_sources().
+	 * @return array<int,array{value: string, label: string}>
+	 */
+	public function get_selectable_sources( array $sources ): array {
+		$selectable_sources = array();
+
+		foreach ( $sources as $source ) {
 			// A source that allows neither its score nor stars to be shown gives no reviews either.
 			if ( '' !== $source['reviews_slug'] && $source['reviews_count'] > 0 && ( $source['can_show_stars'] || $source['can_show_score'] ) ) {
-				$sources[ $source['reviews_slug'] ] = array(
+				$selectable_sources[ $source['reviews_slug'] ] = array(
 					'value' => $source['reviews_slug'],
 					'label' => $source['name'],
 				);
 			}
 		}
 
-		return array(
-			'name'    => $record['company']['name'] ?? '',
-			'sources' => array_values( $sources ),
-		);
+		return array_values( $selectable_sources );
 	}
 
 	/**
@@ -234,7 +246,7 @@ class Blocks {
 	 * @since 2.0.0
 	 * @return array<string,string>
 	 */
-	private function get_shortcode_blocks(): array {
+	public function get_shortcode_blocks(): array {
 		return array(
 			SHORTCODE_CARDS  => BLOCK_REVIEWS,
 			SHORTCODE_TOTALS => BLOCK_SOURCE_TOTALS,
@@ -264,7 +276,7 @@ class Blocks {
 	 * @param array<string,mixed> $attributes Block attributes.
 	 * @return string
 	 */
-	private function get_domain( array $attributes ): string {
+	public function get_domain( array $attributes ): string {
 		$typed_company = trim( (string) ( $attributes['company'] ?? '' ) );
 
 		return '' === $typed_company ? Plugin::instance()->get_company_store()->get_site_company()['domain'] : normalise_company_domain( $typed_company );
@@ -284,7 +296,7 @@ class Blocks {
 	 */
 	private function wrap( string $content_html, array $record, array $attributes, string $empty_text, string $class_name, string $style ): string {
 		if ( '' === $content_html && $this->can_use_editor() ) {
-			$content_html = sprintf( '<p class="verifytrusted-problem">%s</p>', esc_html( $this->get_problem_text( $record, $attributes, $empty_text ) ) );
+			$content_html = sprintf( '<p class="%s">%s</p>', CLASS_PROBLEM, esc_html( $this->get_problem_text( $record, $attributes, $empty_text ) ) );
 		}
 
 		return '' === $content_html ? '' : sprintf(
@@ -310,7 +322,7 @@ class Blocks {
 	 * @param string              $empty_text What to say when the company was found but has nothing to show.
 	 * @return string
 	 */
-	private function get_problem_text( array $record, array $attributes, string $empty_text ): string {
+	public function get_problem_text( array $record, array $attributes, string $empty_text ): string {
 		if ( '' === $record['domain'] ) {
 			$problem_text = sprintf(
 				/* translators: %s is what the user typed */
@@ -340,68 +352,85 @@ class Blocks {
 	 */
 	private function get_editor_text(): array {
 		return array(
-			'companyPanel'         => _x( 'Company', 'settings heading; whose reviews to show', 'verifytrusted' ),
-			'company'              => __( 'Company website', 'verifytrusted' ),
+			'companyPanel'           => _x( 'Company', 'settings heading; whose reviews to show', 'verifytrusted' ),
+			'company'                => __( 'Company website', 'verifytrusted' ),
 			/* translators: {company} is replaced by a domain, such as example.com. Keep it as it is. */
-			'companyHelp'          => __( 'Leave empty to use {company}.', 'verifytrusted' ),
-			'companyHelpNoDefault' => __( 'Type your company’s website, such as example.com.', 'verifytrusted' ),
+			'companyHelp'            => __( 'Leave empty to use {company}.', 'verifytrusted' ),
+			'companyHelpNoDefault'   => __( 'Type your company’s website, such as example.com.', 'verifytrusted' ),
 			/* translators: {name} is replaced by a company's name. Keep it as it is. */
-			'companyFound'         => __( 'Showing reviews for {name}.', 'verifytrusted' ),
-			'reviewsPanel'         => _x( 'Reviews', 'settings heading; which reviews to show', 'verifytrusted' ),
-			'layout'               => _x( 'Layout', 'how the review cards are arranged', 'verifytrusted' ),
-			'layoutCarousel'       => _x( 'Carousel', 'layout; cards that slide sideways', 'verifytrusted' ),
-			'layoutGrid'           => _x( 'Grid', 'layout; cards in rows and columns', 'verifytrusted' ),
-			'layoutList'           => _x( 'List', 'layout; one card under another', 'verifytrusted' ),
-			'chooseCount'          => __( 'Choose how many reviews', 'verifytrusted' ),
-			'chooseCountHelp'      => __( 'When off, your VerifyTrusted widget’s own number is used.', 'verifytrusted' ),
-			'count'                => __( 'Number of reviews', 'verifytrusted' ),
-			'sort'                 => _x( 'Order', 'the order reviews are shown in', 'verifytrusted' ),
-			'sortDefault'          => __( 'As set in VerifyTrusted', 'verifytrusted' ),
-			'sortRelevant'         => __( 'Most relevant first', 'verifytrusted' ),
-			'sortNewest'           => __( 'Newest first', 'verifytrusted' ),
-			'sortHighest'          => __( 'Highest rated first', 'verifytrusted' ),
-			'sortLowest'           => __( 'Lowest rated first', 'verifytrusted' ),
-			'sources'              => __( 'Only show reviews from', 'verifytrusted' ),
-			'sourcesHelp'          => __( 'Tick none to show them all.', 'verifytrusted' ),
-			'columnsPanel'         => _x( 'Columns', 'settings heading; cards side by side', 'verifytrusted' ),
-			'columnsDesktop'       => _x( 'Wide screens', 'number of columns on', 'verifytrusted' ),
-			'columnsTablet'        => _x( 'Tablets', 'number of columns on', 'verifytrusted' ),
-			'columnsMobile'        => _x( 'Phones', 'number of columns on', 'verifytrusted' ),
-			'showPanel'            => _x( 'What to show', 'settings heading; parts of a review card', 'verifytrusted' ),
-			'showSummary'          => __( 'Overall rating', 'verifytrusted' ),
-			'linkSummary'          => __( 'Link it to your VerifyTrusted page', 'verifytrusted' ),
-			'showAvatar'           => __( 'Reviewer’s picture or initials', 'verifytrusted' ),
-			'showPhotos'           => __( 'Use photos', 'verifytrusted' ),
-			'showPhotosHelp'       => __( 'Photos load from the review site, such as Google. When off, only initials are shown.', 'verifytrusted' ),
-			'showDate'             => _x( 'Date', 'when a review was written', 'verifytrusted' ),
-			'showSource'           => __( 'Review site', 'verifytrusted' ),
-			'textLines'            => __( 'Lines of text before “Read more”', 'verifytrusted' ),
-			'textLinesHelp'        => __( 'Use 0 to show every review in full.', 'verifytrusted' ),
-			'showLinks'            => __( 'Link to each review site', 'verifytrusted' ),
-			'cardPanel'            => _x( 'Cards', 'settings heading; the look of review cards', 'verifytrusted' ),
-			'cardShadow'           => __( 'Shadow', 'verifytrusted' ),
-			'cardPadding'          => __( 'Space inside cards', 'verifytrusted' ),
-			'cardGap'              => __( 'Space between cards', 'verifytrusted' ),
-			'cardRadius'           => __( 'Rounded corners', 'verifytrusted' ),
-			'cardBorderWidth'      => __( 'Border width', 'verifytrusted' ),
-			'sizesPanel'           => _x( 'Sizes', 'settings heading; text and picture sizes', 'verifytrusted' ),
-			'avatarSize'           => __( 'Reviewer’s picture', 'verifytrusted' ),
-			'avatarShape'          => __( 'Picture shape', 'verifytrusted' ),
-			'shapeCircle'          => _x( 'Circle', 'picture shape', 'verifytrusted' ),
-			'shapeRounded'         => _x( 'Rounded square', 'picture shape', 'verifytrusted' ),
-			'shapeSquare'          => _x( 'Square', 'picture shape', 'verifytrusted' ),
-			'nameSize'             => __( 'Reviewer’s name', 'verifytrusted' ),
-			'dateSize'             => _x( 'Date', 'when a review was written', 'verifytrusted' ),
-			'textSize'             => __( 'Review text', 'verifytrusted' ),
-			'logoSize'             => __( 'Review site’s logo', 'verifytrusted' ),
-			'colorsPanel'          => __( 'Card colors', 'verifytrusted' ),
-			'cardBackground'       => _x( 'Background', 'color setting', 'verifytrusted' ),
-			'cardBorderColor'      => _x( 'Border', 'color setting', 'verifytrusted' ),
-			'starColor'            => _x( 'Stars', 'color setting; rating stars', 'verifytrusted' ),
-			'recommendedColor'     => _x( 'Recommends', 'color setting; the reviewer recommends the company', 'verifytrusted' ),
-			'notRecommendedColor'  => _x( 'Doesn’t recommend', 'color setting; the reviewer does not recommend the company', 'verifytrusted' ),
-			'sealPanel'            => _x( 'Seal', 'settings heading; the trust seal image', 'verifytrusted' ),
-			'sealWidth'            => __( 'Width', 'verifytrusted' ),
+			'companyFound'           => __( 'Showing reviews for {name}.', 'verifytrusted' ),
+			'reviewsPanel'           => _x( 'Reviews', 'settings heading; which reviews to show', 'verifytrusted' ),
+			'layout'                 => _x( 'Layout', 'how the review cards are arranged', 'verifytrusted' ),
+			'layoutCarousel'         => _x( 'Carousel', 'layout; cards that slide sideways', 'verifytrusted' ),
+			'layoutGrid'             => _x( 'Grid', 'layout; cards in rows and columns', 'verifytrusted' ),
+			'layoutList'             => _x( 'List', 'layout; one card under another', 'verifytrusted' ),
+			'chooseCount'            => __( 'Choose how many reviews', 'verifytrusted' ),
+			'chooseCountHelp'        => __( 'When off, your VerifyTrusted widget’s own number is used.', 'verifytrusted' ),
+			'count'                  => __( 'Number of reviews', 'verifytrusted' ),
+			'sort'                   => _x( 'Order', 'the order reviews are shown in', 'verifytrusted' ),
+			'sortDefault'            => __( 'As set in VerifyTrusted', 'verifytrusted' ),
+			'sortRelevant'           => __( 'Most relevant first', 'verifytrusted' ),
+			'sortNewest'             => __( 'Newest first', 'verifytrusted' ),
+			'sortHighest'            => __( 'Highest rated first', 'verifytrusted' ),
+			'sortLowest'             => __( 'Lowest rated first', 'verifytrusted' ),
+			'sources'                => __( 'Only show reviews from', 'verifytrusted' ),
+			'sourcesHelp'            => __( 'Tick none to show them all.', 'verifytrusted' ),
+			'columnsPanel'           => _x( 'Columns', 'settings heading; cards side by side', 'verifytrusted' ),
+			'columnsDesktop'         => _x( 'Wide screens', 'number of columns on', 'verifytrusted' ),
+			'columnsTablet'          => _x( 'Tablets', 'number of columns on', 'verifytrusted' ),
+			'columnsMobile'          => _x( 'Phones', 'number of columns on', 'verifytrusted' ),
+			'showPanel'              => _x( 'What to show', 'settings heading; parts of a review card', 'verifytrusted' ),
+			'summaryPanel'           => __( 'Overall rating', 'verifytrusted' ),
+			'showSummary'            => __( 'Show the overall rating', 'verifytrusted' ),
+			'summaryAlign'           => _x( 'Alignment', 'left, center or right', 'verifytrusted' ),
+			'alignLeft'              => _x( 'Left', 'alignment', 'verifytrusted' ),
+			'alignCenter'            => _x( 'Center', 'alignment', 'verifytrusted' ),
+			'alignRight'             => _x( 'Right', 'alignment', 'verifytrusted' ),
+			'summarySize'            => __( 'Text size', 'verifytrusted' ),
+			'summaryWeight'          => _x( 'Text weight', 'how bold the text is', 'verifytrusted' ),
+			'weightNormal'           => _x( 'Normal', 'text weight', 'verifytrusted' ),
+			'weightBold'             => _x( 'Bold', 'text weight', 'verifytrusted' ),
+			'summarySpacing'         => __( 'Space below', 'verifytrusted' ),
+			'summaryColor'           => _x( 'Overall rating', 'color setting; the text of the overall rating', 'verifytrusted' ),
+			'recommended'            => _x( 'Recommended.', 'shown in bold before the reason to turn a setting on', 'verifytrusted' ),
+			'showReputationLink'     => __( 'Link to your reputation page', 'verifytrusted' ),
+			'showReputationLinkHelp' => __( 'It helps search engines find your reputation page, and lets visitors read all of your reviews.', 'verifytrusted' ),
+			'reputationLinkText'     => __( 'Link text', 'verifytrusted' ),
+			'reputationLinkDefault'  => Plugin::instance()->get_review_cards()->get_default_link_text(),
+			'showAvatar'             => __( 'Reviewer’s picture or initials', 'verifytrusted' ),
+			'showPhotos'             => __( 'Use photos', 'verifytrusted' ),
+			'showPhotosHelp'         => __( 'Photos load from the review site, such as Google. When off, only initials are shown.', 'verifytrusted' ),
+			'showDate'               => _x( 'Date', 'when a review was written', 'verifytrusted' ),
+			'showSource'             => __( 'Review site', 'verifytrusted' ),
+			'textLines'              => __( 'Lines of text before “Read more”', 'verifytrusted' ),
+			'textLinesHelp'          => __( 'Use 0 to show every review in full.', 'verifytrusted' ),
+			'showLinks'              => __( 'Link to each review site', 'verifytrusted' ),
+			'showLinksHelp'          => __( 'Visitors can read the reviews where they were written.', 'verifytrusted' ),
+			'cardPanel'              => _x( 'Cards', 'settings heading; the look of review cards', 'verifytrusted' ),
+			'cardShadow'             => __( 'Shadow', 'verifytrusted' ),
+			'cardPadding'            => __( 'Space inside cards', 'verifytrusted' ),
+			'cardGap'                => __( 'Space between cards', 'verifytrusted' ),
+			'cardRadius'             => __( 'Rounded corners', 'verifytrusted' ),
+			'cardBorderWidth'        => __( 'Border width', 'verifytrusted' ),
+			'sizesPanel'             => _x( 'Sizes', 'settings heading; text and picture sizes', 'verifytrusted' ),
+			'avatarSize'             => __( 'Reviewer’s picture', 'verifytrusted' ),
+			'avatarShape'            => __( 'Picture shape', 'verifytrusted' ),
+			'shapeCircle'            => _x( 'Circle', 'picture shape', 'verifytrusted' ),
+			'shapeRounded'           => _x( 'Rounded square', 'picture shape', 'verifytrusted' ),
+			'shapeSquare'            => _x( 'Square', 'picture shape', 'verifytrusted' ),
+			'nameSize'               => __( 'Reviewer’s name', 'verifytrusted' ),
+			'dateSize'               => _x( 'Date', 'when a review was written', 'verifytrusted' ),
+			'textSize'               => __( 'Review text', 'verifytrusted' ),
+			'logoSize'               => __( 'Review site’s logo', 'verifytrusted' ),
+			'colorsPanel'            => __( 'Card colors', 'verifytrusted' ),
+			'cardBackground'         => _x( 'Background', 'color setting', 'verifytrusted' ),
+			'cardBorderColor'        => _x( 'Border', 'color setting', 'verifytrusted' ),
+			'starColor'              => _x( 'Stars', 'color setting; rating stars', 'verifytrusted' ),
+			'recommendedColor'       => _x( 'Recommends', 'color setting; the reviewer recommends the company', 'verifytrusted' ),
+			'notRecommendedColor'    => _x( 'Doesn’t recommend', 'color setting; the reviewer does not recommend the company', 'verifytrusted' ),
+			'sealPanel'              => _x( 'Seal', 'settings heading; the trust seal image', 'verifytrusted' ),
+			'sealWidth'              => __( 'Width', 'verifytrusted' ),
+			'sealNotLinked'          => __( 'The seal tells visitors to click it, but it isn’t a link yet. Turn on the link above.', 'verifytrusted' ),
 		);
 	}
 }

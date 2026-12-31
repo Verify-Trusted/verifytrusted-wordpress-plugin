@@ -68,9 +68,41 @@
 			"type": "boolean",
 			"default": true
 		},
-		"link_summary": {
+		"show_reputation_link": {
 			"type": "boolean",
 			"default": false
+		},
+		"reputation_link_text": {
+			"type": "string"
+		},
+		"summary_align": {
+			"type": "string",
+			"enum": [
+				"left",
+				"center",
+				"right"
+			]
+		},
+		"summary_size": {
+			"type": "integer",
+			"minimum": 8,
+			"maximum": 60
+		},
+		"summary_weight": {
+			"type": "string",
+			"enum": [
+				"normal",
+				"bold"
+			],
+			"default": "normal"
+		},
+		"summary_spacing": {
+			"type": "integer",
+			"minimum": 0,
+			"maximum": 100
+		},
+		"summary_color": {
+			"type": "string"
 		},
 		"show_avatar": {
 			"type": "boolean",

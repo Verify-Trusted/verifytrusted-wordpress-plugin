@@ -26,3 +26,7 @@ Changes the script's address in `[verify_trusted_reviews]`. It receives the addr
 ## `verifytrusted_widget_container_classes`
 
 Changes the CSS classes around the script in `[verify_trusted_reviews]`. It receives an array, `array( 'verify-trusted-widget' )` by default.
+
+## `verifytrusted_abilities_enabled`
+
+Return `false` to stop AI agents using the plugin through the [Abilities API](abilities.md). It's `true` by default.

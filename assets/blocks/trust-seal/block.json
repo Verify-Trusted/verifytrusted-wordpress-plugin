@@ -16,6 +16,10 @@
 		"company": {
 			"type": "string"
 		},
+		"show_reputation_link": {
+			"type": "boolean",
+			"default": false
+		},
 		"width": {
 			"type": "integer",
 			"minimum": 60,

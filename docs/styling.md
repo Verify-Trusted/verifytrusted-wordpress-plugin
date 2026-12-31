@@ -17,6 +17,11 @@ Each option is in the block's settings, and works in its shortcode.
 | `star_color` | `--verifytrusted-star-color` | `#f5a623` |
 | `recommended_color` | `--verifytrusted-recommended-color` | `#1877f2` |
 | `not_recommended_color` | `--verifytrusted-not-recommended-color` | `#c0392b` |
+| `summary_size` | `--verifytrusted-summary-size` | Your theme's size |
+| `summary_spacing` | `--verifytrusted-summary-spacing` | 16px |
+| `summary_color` | `--verifytrusted-summary-color` | Your theme's colour |
+| `summary_align` | `--verifytrusted-summary-align` | Where your language starts reading |
+| `summary_weight` | `--verifytrusted-summary-weight` | Your theme's weight |
 | `avatar_size` | `--verifytrusted-avatar-size` | 44px |
 | `name_size` | `--verifytrusted-name-size` | 1em |
 | `date_size` | `--verifytrusted-date-size` | 0.85em |
@@ -27,7 +32,7 @@ Two more options have no CSS property: `card_shadow` (`true` or `false`) and `av
 
 In a shortcode, sizes are whole pixels (`card_radius="8"`). Colours can be hex, `rgb()`, `hsl()`, a name, or one of your theme's, such as `var(--wp--preset--color--accent)`.
 
-`avatar_size` to `text_size` and `not_recommended_color` are for Review Cards. `logo_size` is for Review Totals.
+The `summary_` options change the overall rating above the cards. They, `avatar_size` to `text_size`, and `not_recommended_color` are for Review Cards. `logo_size` is for Review Totals.
 
 ## The whole site
 

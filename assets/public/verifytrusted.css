@@ -48,6 +48,16 @@
 	scrollbar-width: thin;
 }
 
+/* The buttons replace the scrollbar. While they are hidden, it's the only sign of more cards. */
+.verifytrusted-viewport:has(+ .verifytrusted-buttons:not([hidden])) {
+	scrollbar-width: none;
+}
+
+/* Safari before 18.2 */
+.verifytrusted-viewport:has(+ .verifytrusted-buttons:not([hidden]))::-webkit-scrollbar {
+	display: none;
+}
+
 .verifytrusted-viewport:focus-visible {
 	outline: 2px solid currentcolor;
 	outline-offset: 2px;
@@ -287,8 +297,12 @@
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
+	justify-content: var(--verifytrusted-summary-align, normal);
 	gap: 4px 10px;
-	margin-block: 0 16px;
+	margin-block: 0 var(--verifytrusted-summary-spacing, 16px);
+	color: var(--verifytrusted-summary-color, inherit);
+	font-size: var(--verifytrusted-summary-size, 1em);
+	font-weight: var(--verifytrusted-summary-weight, inherit);
 }
 
 .verifytrusted-summary__rating {

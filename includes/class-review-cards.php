@@ -38,21 +38,35 @@ class Review_Cards {
 	 * @return string
 	 */
 	public function get_style( array $attributes ): string {
-		$markup = Plugin::instance()->get_markup();
+		$markup       = Plugin::instance()->get_markup();
+		$declarations = array();
 
-		return $markup->get_style(
+		if ( in_array( $attributes['summary_align'] ?? '', array( 'left', 'center', 'right' ), true ) ) {
+			$declarations[] = '--verifytrusted-summary-align:' . $attributes['summary_align'];
+		}
+
+		if ( 'bold' === ( $attributes['summary_weight'] ?? '' ) ) {
+			$declarations[] = '--verifytrusted-summary-weight:bold';
+		}
+
+		$declarations[] = $markup->get_style(
 			$attributes,
 			array_merge(
 				$markup->get_card_properties(),
 				array(
-					'avatar-size' => 'avatar_size',
-					'name-size'   => 'name_size',
-					'date-size'   => 'date_size',
-					'text-size'   => 'text_size',
-					'lines'       => 'text_lines',
+					'summary-size'    => 'summary_size',
+					'summary-spacing' => 'summary_spacing',
+					'summary-color'   => 'summary_color',
+					'avatar-size'     => 'avatar_size',
+					'name-size'       => 'name_size',
+					'date-size'       => 'date_size',
+					'text-size'       => 'text_size',
+					'lines'           => 'text_lines',
 				)
 			)
 		);
+
+		return implode( ';', array_filter( $declarations ) );
 	}
 
 	/**
@@ -88,7 +102,7 @@ class Review_Cards {
 
 		return sprintf(
 			'%s<div class="verifytrusted-cards verifytrusted-cards--%s%s">%s</div>',
-			$attributes['show_summary'] ? $this->render_summary( $company, $attributes['link_summary'] ) : '',
+			$attributes['show_summary'] ? $this->render_summary( $company, $attributes ) : '',
 			esc_attr( $attributes['layout'] ),
 			$attributes['card_shadow'] ? ' verifytrusted-cards--shadow' : '',
 			$list_html
@@ -96,14 +110,24 @@ class Review_Cards {
 	}
 
 	/**
+	 * Get the text of the reputation page link when the user hasn't typed any.
+	 *
+	 * @since 2.0.0
+	 * @return string
+	 */
+	public function get_default_link_text(): string {
+		return __( 'View reputation page', 'verifytrusted' );
+	}
+
+	/**
 	 * Render the company's overall rating and number of reviews.
 	 *
 	 * @since 2.0.0
-	 * @param array<string,mixed> $company   From the company's record.
-	 * @param bool                $is_linked Whether to link to the company's page on VerifyTrusted.
+	 * @param array<string,mixed> $company    From the company's record.
+	 * @param array<string,mixed> $attributes Block attributes.
 	 * @return string '' when the company has no rating.
 	 */
-	private function render_summary( array $company, bool $is_linked ): string {
+	private function render_summary( array $company, array $attributes ): string {
 		if ( is_null( $company['average_rating'] ) || $company['reviews_count'] < 1 ) {
 			return '';
 		}
@@ -117,13 +141,15 @@ class Review_Cards {
 			)
 		);
 
-		$page_url = $is_linked ? esc_url( $company['reputation_url'], array( 'https' ) ) : '';
+		$page_url  = $attributes['show_reputation_link'] ? esc_url( $company['reputation_url'], array( 'https' ) ) : '';
+		$link_text = trim( (string) ( $attributes['reputation_link_text'] ?? '' ) );
 
 		return sprintf(
-			'<p class="verifytrusted-summary"><strong class="verifytrusted-summary__rating" aria-hidden="true">%s</strong> %s <span class="verifytrusted-summary__count">%s</span></p>',
+			'<p class="verifytrusted-summary"><strong class="verifytrusted-summary__rating" aria-hidden="true">%s</strong> %s <span class="verifytrusted-summary__count">%s</span>%s</p>',
 			esc_html( $markup->format_rating( $company['average_rating'] ) ),
 			$markup->get_stars( $company['average_rating'] ),
-			'' === $page_url ? $count_html : sprintf( '<a href="%s">%s</a>', $page_url, $count_html )
+			$count_html,
+			'' === $page_url ? '' : sprintf( ' <a class="verifytrusted-summary__link" href="%s">%s</a>', $page_url, esc_html( '' === $link_text ? $this->get_default_link_text() : $link_text ) )
 		);
 	}
 

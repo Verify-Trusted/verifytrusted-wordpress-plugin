@@ -6,6 +6,16 @@
 ( function () {
 	'use strict';
 
+	/** Run a function when an element changes size, in the next frame, as resizing inside an observer raises an error. */
+	function watchSize( watchedElement, update ) {
+		let frame = 0;
+
+		new ResizeObserver( () => {
+			cancelAnimationFrame( frame );
+			frame = requestAnimationFrame( update );
+		} ).observe( watchedElement );
+	}
+
 	/** Show the buttons when the cards don't all fit, and make them move by a whole view. */
 	function setUpCarousel( cards ) {
 		const viewport = cards.querySelector( '.verifytrusted-viewport' );
@@ -29,7 +39,7 @@
 		previousButton.addEventListener( 'click', () => move( -1 ) );
 		nextButton.addEventListener( 'click', () => move( 1 ) );
 		viewport.addEventListener( 'scroll', update, { passive: true } );
-		new ResizeObserver( update ).observe( viewport );
+		watchSize( viewport, update );
 	}
 
 	/** Show the button while the text is cut short, and open or close it. */
@@ -47,7 +57,7 @@
 			button.setAttribute( 'aria-expanded', String( isOpen ) );
 			button.textContent = isOpen ? button.dataset.less : moreLabel;
 		} );
-		new ResizeObserver( update ).observe( reviewText );
+		watchSize( reviewText, update );
 		// A late web font can lengthen the text without resizing its shortened box.
 		document.fonts.addEventListener( 'loadingdone', update );
 	}

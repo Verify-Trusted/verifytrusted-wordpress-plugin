@@ -20,7 +20,7 @@ VerifyTrusted collects a company's reviews from Google, Facebook, Trustpilot and
 
 ## Requirements
 
-WordPress 6.9, PHP 8.2 and a VerifyTrusted account.
+WordPress 6.9, PHP 8.3 and a VerifyTrusted account.
 
 ## Quick start
 
@@ -35,6 +35,7 @@ If your site's address is the one VerifyTrusted knows you by, your reviews appea
 - [Blocks and shortcodes](docs/blocks-and-shortcodes.md): every option
 - [Styling](docs/styling.md): colours, sizes and CSS
 - [Hooks](docs/developers/hooks.md): filters for developers
+- [Abilities API](docs/developers/abilities.md): letting AI agents add the blocks
 - [How it works](docs/developers/how-it-works.md): finding a company, stored copies and failures
 - [CHANGELOG.md](CHANGELOG.md): what has changed in each version
 

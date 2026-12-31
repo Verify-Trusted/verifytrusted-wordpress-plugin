@@ -27,7 +27,7 @@ class Trust_Seal {
 	 */
 	public function render( array $seal, array $attributes ): string {
 		$image_url = esc_url( $seal['image_url'], array( 'https' ) );
-		$link_url  = esc_url( $seal['link_url'], array( 'https' ) );
+		$link_url  = $attributes['show_reputation_link'] ? esc_url( $seal['link_url'], array( 'https' ) ) : '';
 
 		if ( '' === $image_url ) {
 			return '';

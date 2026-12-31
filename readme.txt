@@ -3,7 +3,7 @@ Contributors: verifytrusted
 Tags: reviews, testimonials, google reviews, ratings, trust
 Requires at least: 6.9
 Tested up to: 7.2
-Requires PHP: 8.2
+Requires PHP: 8.3
 Stable tag: 1.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -30,6 +30,14 @@ Add a block and it finds your company from your site's address. If VerifyTrusted
 * Choose how many reviews to show, their order, and which review sites they come from.
 * Your site keeps its own copy of your reviews, so visitors don't wait for them. If VerifyTrusted can't be reached, the last copy stays on your pages.
 * The plugin sets no cookies.
+
+= Links to your reputation page =
+
+The overall rating and the trust seal can link to your reputation page, where visitors can read all of your reviews. Review Totals can link to your page on each review site. These links are off until you turn them on in the block's settings. We recommend them: links to your reputation page help search engines find it.
+
+= Ready for AI agents =
+
+An AI agent working on your site can look up your company, see each block's options and get the right block to add, through the WordPress Abilities API. Developers can turn this off with a filter.
 
 = Updating from version 1 =
 
@@ -61,7 +69,7 @@ Trustpilot doesn't allow its score or stars to be shown elsewhere, so only the n
 
 = Can I use the blocks without the block editor? =
 
-Yes, with shortcodes: `[verify_trusted_cards]`, `[verify_trusted_totals]` and `[verify_trusted_seal]`. Add a company like this: `[verify_trusted_cards company="example.com"]`.
+Yes, with shortcodes: `[verifytrusted_cards]`, `[verifytrusted_totals]` and `[verifytrusted_seal]`. Add a company like this: `[verifytrusted_cards company="example.com"]`.
 
 == External services ==
 

@@ -9,7 +9,7 @@ You need a VerifyTrusted account with at least one review.
 
 The block looks for a company at your site's address. If VerifyTrusted knows you by another one, type it under **Company website** in the block's settings, and press Enter. For a branch with its own reviews, include its path, such as `example.com/branches/london`.
 
-Without the block editor, use the shortcode instead: `[verify_trusted_cards]`, or `[verify_trusted_cards company="example.com"]`.
+Without the block editor, use the shortcode instead: `[verifytrusted_cards]`, or `[verifytrusted_cards company="example.com"]`.
 
 ## If your reviews don't appear
 
